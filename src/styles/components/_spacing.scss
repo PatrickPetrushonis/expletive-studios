@@ -1,0 +1,15 @@
+@use '../utilities' as *;
+
+// Space below an element. These win over a component's own margin, so they carry
+// !important like the helpers in utilities/_helpers.scss.
+.marg-bottom-1 {
+  margin-bottom: $space-sm !important;
+}
+
+.marg-bottom-2 {
+  margin-bottom: $space-md !important;
+}
+
+.marg-bottom-4 {
+  margin-bottom: $space-lg !important;
+}

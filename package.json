@@ -1,52 +1,31 @@
 {
-  "name": "devster",
-  "version": "1.0.0",
-  "description": "Web page development using gulp, sass, and nunjucks",
-  "main": "index.html",
-  "scripts": {
-    "test": "gulp"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/PatrickPetrushonis/patrickpetrushonis.github.io.git"
-  },
-  "keywords": [
-    "web",
-    "gulp",
-    "sass",
-    "nunjucks"
-  ],
-  "author": "Patrick Petrushonis <pwp904@gmail.com>",
-  "license": "MIT",
-  "bugs": {
-    "url": "https://github.com/PatrickPetrushonis/patrickpetrushonis.github.io/issues"
-  },
-  "homepage": "https://github.com/PatrickPetrushonis/patrickpetrushonis.github.io#readme",
-  "devDependencies": {
-    "browser-sync": "^2.26.7",
-    "del": "^3.0.0",
-    "fs": "0.0.1-security",
-    "gulp": "^3.9.1",
-    "gulp-autoprefixer": "^4.1.0",
-    "gulp-clean-css": "^3.10.0",
-    "gulp-data": "^1.3.1",
-    "gulp-if": "^2.0.2",
-    "gulp-imagemin": "^6.0.0",
-    "gulp-include": "^2.4.1",
-    "gulp-notify": "^3.2.0",
-    "gulp-plumber": "^1.2.1",
-    "gulp-sass": "^3.2.1",
-    "gulp-sourcemaps": "^2.6.5",
-    "gulp-uglify": "^3.0.2",
-    "imagemin-optipng": "^7.0.0",
-    "minimatch": "^3.0.4",
-    "run-sequence": "^2.2.1"
-  },
-  "false": {},
   "dependencies": {
-    "gulp-nunjucks-render": "^2.2.3",
-    "jquery": "^3.4.1",
-    "owl.carousel": "^2.3.4",
+    "@fontsource/oxygen": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tingle.js": "^0.13.2"
-  }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "oxlint": "^1.93.0",
+    "sass": "^1.108.2",
+    "typescript": "~7.0.2",
+    "vite": "^8.3.8"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "name": "expletive-studios",
+  "private": true,
+  "scripts": {
+    "build": "tsc -b && vite build",
+    "dev": "vite",
+    "lint": "oxlint",
+    "preview": "vite preview"
+  },
+  "type": "module",
+  "version": "2.0.0"
 }

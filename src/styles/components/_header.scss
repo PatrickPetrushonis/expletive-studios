@@ -1,0 +1,160 @@
+@use '../utilities' as *;
+
+// Header bar: absolute below $small-screen and fixed from it up. The site presents in its
+// dark theme only (index.html), so every band reads the dark roles. Script-toggled: .is-open
+// on .nav__menu
+// (Header.tsx, from the menu checkbox). Below $small-screen Header.tsx also generates a
+// placement rule for .header (hooks/useHeaderReveal.ts): the bar scrolls away with the page
+// and returns as the page scrolls up.
+.header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: linear-gradient(color(neutral, jet-darker), color(neutral, jet-lighter));
+  border-bottom: 1px solid color(neutral, pale);
+  color: color(mono, paper);
+  font-size: 16px;
+  overflow: hidden;
+  padding: $space-md;
+  width: 100%;
+  z-index: $header-container;
+
+  .header__logo {
+    display: inline-block;
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 29px;
+    margin: 0;
+
+    a:not(span) {
+      color: color(mono, paper);
+    }
+  }
+
+  .nav__container {
+    display: inline-block;
+    float: right;
+    vertical-align: top;
+  }
+
+  .nav__toggle {
+    position: absolute;
+    top: $space-md;
+    right: $space-md;
+    display: block;
+    height: $nav-toggle-size;
+    width: $nav-toggle-size;
+  }
+
+  // The checkbox is transparent and covers the icon, so its focus ring shows on the icon.
+  input.nav__toggle-switch {
+    position: absolute;
+    cursor: pointer;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    width: 100%;
+    z-index: $z-nav-toggle;
+
+    &:focus-visible + .nav__toggle-icon {
+      outline: 2px solid theme(focus);
+      outline-offset: 2px;
+    }
+  }
+
+  .nav__toggle-icon {
+    position: absolute;
+    top: calc(50% - #{$space-xs});
+    background-color: color(mono, paper);
+    display: block;
+    height: 5px;
+    transition: $transition;
+    width: 100%;
+
+    &:before,
+    &:after {
+      position: absolute;
+      background-color: color(mono, paper);
+      content: '';
+      display: block;
+      height: 5px;
+      transition: $transition;
+      width: 100%;
+    }
+
+    &:before {
+      top: -9px;
+    }
+
+    &:after {
+      top: 9px;
+    }
+  }
+
+  .nav__toggle-switch:checked + .nav__toggle-icon {
+    background-color: transparent;
+
+    &:before {
+      transform: rotate(-45deg) translate(-4px, 12px);
+    }
+
+    &:after {
+      transform: rotate(45deg) translate(-1px, -8px);
+    }
+  }
+
+  .nav__menu {
+    display: none;
+    letter-spacing: 0.075em;
+    margin: 0;
+    text-transform: uppercase;
+
+    li {
+      display: inline-block;
+      font-weight: 600;
+      height: 30px;
+      line-height: 30px;
+      margin-left: $space-sm;
+      vertical-align: top;
+    }
+  }
+
+  @include breakpoint($small-screen) {
+    position: fixed;
+    height: $header-bar-height;
+    padding: $space-sm $space-md;
+
+    .nav__toggle {
+      display: none;
+    }
+
+    .nav__menu {
+      display: inline-block;
+    }
+  }
+}
+
+.header .nav__menu li a {
+  border: 1px solid transparent;
+  color: inherit;
+  font-size: 16px;
+  height: initial;
+  line-height: 16px;
+  margin: 0;
+  padding: $space-xs;
+}
+
+.header .nav__menu li a:not(.button):hover {
+  background: $nav-hover;
+  transition: $transition;
+}
+
+.header .nav__menu.is-open {
+  display: block;
+  margin: $space-lg 0 0;
+}
+
+.header .nav__menu.is-open li {
+  display: block;
+  margin: $space-md 0 0;
+}

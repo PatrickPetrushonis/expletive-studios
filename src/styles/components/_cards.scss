@@ -1,0 +1,36 @@
+@use '../utilities' as *;
+
+// Bordered cards. The card is also the grid column (components/_columns.scss): the original's
+// column rule replaced the card's own padding with 10px at each side, which is kept.
+.cards {
+  align-items: stretch;
+}
+
+.card {
+  font-size: 0;
+  line-height: 0;
+  margin-bottom: $space-md;
+  // 10px is one pixel off $space-sm.
+  padding: 0 10px;
+
+  .card__inner {
+    background-color: color(neutral, light);
+    border: 1px solid color(neutral, dark);
+    height: 100%;
+    width: 100%;
+  }
+
+  .card__inner--image {
+    height: auto;
+    width: 100%;
+  }
+
+  .card__inner--text {
+    color: color(neutral, jet);
+    display: block;
+    font-size: initial;
+    line-height: initial;
+    padding: $space-md;
+    text-align: center;
+  }
+}

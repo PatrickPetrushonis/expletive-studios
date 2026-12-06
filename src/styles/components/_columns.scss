@@ -1,0 +1,57 @@
+@use 'sass:math';
+@use '../utilities' as *;
+
+// Rows and columns as the original built them: a wrapping flex row, with columns that keep
+// their share of the row (no growth) and sit 10px in from each side. The shared grid grows
+// the items of a short last row, which the original's did not. A name holds the width
+// from the breakpoint in it: xs from 0, sm from $type-screen, md from $small-screen and lg
+// from $medium-screen.
+.flex-row {
+  display: flex;
+  flex-wrap: wrap;
+  // 20px is two pixels off $space-md.
+  margin: 0 0 20px;
+  width: 100%;
+}
+
+.col-xs-12 {
+  flex: 0 1 100%;
+  // 10px is one pixel off $space-sm.
+  padding: 0 10px;
+}
+
+.col-md-3 {
+  height: auto;
+  width: 100%;
+}
+
+@include breakpoint($type-screen) {
+  .col-sm-4 {
+    flex: 0 1 math.percentage(math.div(4, $grid-columns));
+    padding: 0 10px;
+  }
+
+  .col-sm-6 {
+    flex: 0 1 math.percentage(math.div(6, $grid-columns));
+    padding: 0 10px;
+  }
+}
+
+@include breakpoint($small-screen) {
+  .col-md-3 {
+    flex: 0 1 math.percentage(math.div(3, $grid-columns));
+    padding: 0 10px;
+  }
+
+  .col-md-9 {
+    flex: 0 1 math.percentage(math.div(9, $grid-columns));
+    padding: 0 10px;
+  }
+}
+
+@include breakpoint($medium-screen) {
+  .col-lg-3 {
+    flex: 0 1 math.percentage(math.div(3, $grid-columns));
+    padding: 0 10px;
+  }
+}

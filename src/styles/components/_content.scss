@@ -1,0 +1,36 @@
+@use '../utilities' as *;
+
+// The page shell and the blocks inside a band. The shared base fills .main-container with
+// the surface role, which would hide the body gradient; it is transparent here, and clips
+// the full-width banner like the original's.
+.main-container {
+  background-color: transparent;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.content {
+  .content__container {
+    margin: 0 auto;
+    max-width: $content-width;
+    padding: $space-lg $space-md;
+
+    &.content__container--narrow {
+      max-width: $content-width-narrow;
+    }
+  }
+
+  .content__brand,
+  .content__brand img {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    max-width: 300px;
+    width: 100%;
+  }
+}
+
+// The contact page starts below the fixed header.
+.content--below-header {
+  margin-top: 100px;
+}

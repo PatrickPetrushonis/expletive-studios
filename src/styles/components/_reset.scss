@@ -1,0 +1,38 @@
+@use '../utilities' as *;
+
+// Element reset. The original reset the elements below to zero margin, padding and border
+// and an inherited font, and left the browser defaults on every other element (hr, input,
+// textarea). The list names the elements the pages render. These rules win over the shared
+// base's element defaults by load order (the base loads first).
+body {
+  -webkit-text-size-adjust: none;
+}
+
+a,
+b,
+canvas,
+div,
+form,
+h1,
+h2,
+h3,
+html,
+i,
+img,
+li,
+p,
+small,
+span,
+strong,
+ul {
+  border: 0;
+  font: inherit;
+  font-size: 100%;
+  margin: 0;
+  padding: 0;
+  vertical-align: baseline;
+}
+
+ul {
+  list-style: none;
+}

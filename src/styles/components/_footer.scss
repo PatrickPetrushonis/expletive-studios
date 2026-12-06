@@ -1,0 +1,23 @@
+@use '../utilities' as *;
+
+// Site footer. Layout.tsx measures its height and reserves it below the content.
+.footer {
+  position: absolute;
+  bottom: 0;
+  background: linear-gradient(color(neutral, jet-lighter), color(neutral, jet-darker));
+  border-top: 1px solid color(neutral, pale);
+  overflow: hidden;
+  padding: $space-md 0;
+  text-align: center;
+  width: 100%;
+
+  small {
+    font-size: 12px;
+  }
+
+  @include breakpoint($small-screen) {
+    small {
+      font-size: 14px;
+    }
+  }
+}

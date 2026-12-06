@@ -1,0 +1,12 @@
+@use '../utilities' as *;
+
+// Full-width page bands. The alt band is a brand fill. The border below each band takes the
+// text color, as the original's did.
+.banner__full-width {
+  position: relative;
+  border-bottom: 1px solid currentColor;
+
+  &.banner__full-width--alt {
+    background-color: color(primary, light);
+  }
+}

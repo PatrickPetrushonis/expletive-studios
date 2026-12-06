@@ -1,0 +1,160 @@
+@use '../utilities' as *;
+
+// Hero banner of the home page. The original animated three things on load and keeps
+// them: the heading fades in, the scroll button drops in, and two rings pulse behind it.
+// Each animation holds its first keyframe through its delay (`both` and `backwards`), so no
+// element needs a base opacity of 0.
+@keyframes pulse-ring {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes lower-on-load {
+  from {
+    transform: translateY(-100px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes reveal-banner {
+  from {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+.banner {
+  position: relative;
+  color: color(neutral, jet);
+  cursor: default;
+  height: 50vh;
+  min-height: 400px;
+  overflow: hidden;
+  padding: 80px 0 0;
+  text-align: center;
+  width: 100vw;
+
+  .banner__hero--image {
+    position: absolute;
+    top: 50%;
+    left: 25%;
+    background-image: url('/img/banner-hero.jpg');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    min-height: 100%;
+    min-width: 100%;
+    transform: translateX(-25%) translateY(-50%);
+  }
+
+  .banner__overlay {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom, color(neutral, night), transparent, transparent);
+    min-height: 100%;
+    min-width: 100%;
+  }
+
+  .banner__inner {
+    margin-top: 25vh;
+
+    h1 {
+      animation: reveal-banner 1s 0.25s ease-in-out both;
+      color: color(neutral, pale);
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+  }
+
+  .banner__overlay--button-container {
+    position: relative;
+    animation: lower-on-load 0.8s 0s ease-in-out both;
+    margin: 20px auto 0;
+  }
+
+  .button__icon--container {
+    position: relative;
+    height: $button-height;
+    margin: 0 auto;
+    width: $button-height;
+  }
+
+  .button__icon {
+    position: absolute;
+    background: color(primary, light);
+    border: 0;
+    border-radius: 50%;
+    display: block;
+    height: 100%;
+    width: 100%;
+    z-index: $z-banner;
+  }
+
+  @include breakpoint($small-screen) {
+    padding: 55px 0 0;
+
+    .banner__inner {
+      margin-top: 15vh;
+    }
+  }
+}
+
+.banner .button__icon--animation {
+  &:before,
+  &:after {
+    position: absolute;
+    top: calc(50% - #{$space-lg});
+    right: calc(50% - #{$space-lg});
+    background: color(primary, light);
+    border-radius: 50%;
+    content: '';
+    height: 88px;
+    width: 88px;
+  }
+
+  &:before {
+    animation: pulse-ring 1.8s 0.8s ease-out infinite backwards;
+  }
+
+  &:after {
+    animation: pulse-ring 1.8s 0.33s ease-out infinite backwards;
+  }
+}
+
+.banner .button__icon--down-caret {
+  position: absolute;
+  top: 50%;
+  right: 50%;
+  z-index: $z-banner-icon;
+
+  &:before {
+    position: absolute;
+    top: calc(50% - #{$space-sm});
+    right: calc(50% - #{$space-sm});
+    background-image: url('/img/overlay-caret.png');
+    background-position: center center;
+    background-size: cover;
+    content: '';
+    height: 22px;
+    width: 22px;
+    z-index: $z-banner-icon;
+  }
+}

@@ -1,0 +1,29 @@
+@use '../utilities' as *;
+
+// Fields keep the browser's border and background (light, see typography); the text and
+// the size are the original's.
+input {
+  height: $button-height;
+}
+
+textarea {
+  min-height: 200px;
+}
+
+input,
+textarea {
+  border-radius: 0;
+  color: color(neutral, jet);
+  display: inline-block;
+  // 20px is two pixels off $space-md.
+  margin-bottom: 20px;
+  max-width: 100%;
+  padding: 8px 10px;
+  width: 100%;
+}
+
+// Off-screen field that only a bot fills in.
+.newsletter__honeypot {
+  position: absolute;
+  left: -5000px;
+}

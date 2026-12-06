@@ -1,0 +1,34 @@
+@use '../utilities' as *;
+
+// Overrides for the tingle modal. The tingle package builds its elements at runtime
+// (utils/modal.ts opens it) and sets .tingle-enabled on <body> while a modal is open. The box
+// is a dark fill. The rules below have the tingle package's own specificity and win by load
+// order: main.tsx imports the tingle stylesheet before this one.
+.tingle-modal {
+  background: $overlay;
+}
+
+// The page behind the modal is the solid dark page color over the body gradient.
+body.tingle-enabled {
+  background: color(neutral, night) !important;
+}
+
+.tingle-modal-box {
+  background-color: color(neutral, jet);
+  max-width: 800px;
+}
+
+.tingle-modal__close {
+  height: 60px;
+  line-height: 60px;
+
+  .tingle-modal__closeIcon {
+    font-size: 32px;
+    vertical-align: top;
+  }
+
+  .tingle-modal__closeLabel {
+    font-size: 24px;
+    vertical-align: top;
+  }
+}

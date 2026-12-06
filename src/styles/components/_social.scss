@@ -1,0 +1,50 @@
+@use '../utilities' as *;
+
+// Social icon row and the Discord logo link.
+.social__list {
+  cursor: default;
+  text-align: center;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  li {
+    display: inline-block;
+    // 12px is one pixel off $space-sm.
+    padding-left: 12px;
+
+    &:first-child {
+      padding: 0;
+    }
+  }
+
+  @include breakpoint($small-screen) {
+    li {
+      // 24px is two pixels off $space-md.
+      padding-left: 24px;
+    }
+  }
+}
+
+// Lifts 5px on hover, one more than lift-on-hover (8.2.1).
+.social__link {
+  display: block;
+  height: 33px;
+  transition: $transition;
+  width: 33px;
+
+  img {
+    height: 100%;
+    width: 100%;
+  }
+
+  &:hover {
+    transform: translate(0, -5px);
+  }
+}
+
+.discord__logo {
+  height: auto;
+  width: 200px;
+}

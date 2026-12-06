@@ -1,0 +1,108 @@
+@use 'sass:color';
+@use 'sass:map';
+
+// Palette. The site's own colors are `neutral`, `brand` and `mono`, each value unchanged,
+// plus `primary` `light`, which equals the original link and button red. `primary` `mild`
+// and `gray` hold the tones that _themes.scss reads for the theme roles (surface, text,
+// link, ...): gray `jet` is the original page color and gray `light` its pale. The
+// `-lighter`, `-darker` and `-hover` tones are the lighten() and darken() results the
+// original site used.
+$color-map: (
+  primary: (
+    light: #c63838,
+    mild: #8a2727
+  ),
+  gray: (
+    light: #f3f6fa,
+    mild: #dad9db,
+    mid: #6a7071,
+    dark: #393939,
+    jet: #1c2021
+  ),
+  brand: (
+    light-hover: #cc4b4b,
+    light-darker: #9e2d2d
+  ),
+  neutral: (
+    pale: #f3f6fa,
+    light: #e8eef4,
+    dark: #7c8081,
+    straight: #c1c0c1,
+    jet: #393939,
+    jet-lighter: #535353,
+    jet-darker: #202020,
+    night: #1c2021,
+    night-darker: #050505
+  ),
+  mono: (
+    ink: #000000,
+    paper: #ffffff
+  )
+);
+
+// Site roles: theme roles beyond the core nine, one `role group tone` entry each.
+// _themes.scss emits a custom property per entry in both themes.
+$site-roles-light: ();
+$site-roles-dark: ();
+
+// Translucent tones: the shadow under buttons and brand links, the modal backdrop, the nav
+// link hover and the two ends of the page gradient.
+$shadow: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.2);
+$overlay: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.8);
+$nav-hover: color.change(map.get(map.get($color-map, neutral), straight), $alpha: 0.5);
+$page-edge: color.change(map.get(map.get($color-map, neutral), night-darker), $alpha: 0.9);
+$page-center: color.change(map.get(map.get($color-map, neutral), night), $alpha: 0.9);
+
+// Media query lower bounds (mobile first). $type-screen is the original's 480px: the
+// heading and paragraph steps and the first column step start there.
+$type-screen: 480px;
+$small-screen: 768px;
+$medium-screen: 1024px;
+$large-screen: 1366px;
+
+// Font: the original's system stack. No font file is loaded.
+$font-family: (
+  'Segoe UI',
+  Frutiger,
+  'Frutiger Linotype',
+  'Dejavu Sans',
+  'Helvetica Neue',
+  Arial,
+  sans-serif
+);
+
+// Spacing scale
+$space-xs: 5.5px;
+$space-sm: 11px;
+$space-md: 22px;
+$space-lg: 44px;
+
+// Fixed-bar geometry. The header is out of flow and sits over the page, so the shared page
+// shell reserves no top padding ($header-height is 0). From $small-screen up the bar is
+// $header-bar-height tall. The footer reserves its measured height (Layout.tsx);
+// $footer-height is the shared shell's fallback before the first measurement: the footer's
+// padding, border and one line of text with its margin below.
+$header-height: 0;
+$header-bar-height: 54px;
+$footer-height: 87px;
+
+// Controls: the hamburger is $nav-toggle-size, buttons and fields are $button-height.
+$nav-toggle-size: 28px;
+$button-height: 44px;
+
+// Content widths
+$content-width: 1280px;
+$content-width-narrow: 1000px;
+
+// Motion
+$transition: all 0.3s ease-in-out;
+
+// Grid
+$grid-columns: 12;
+$grid-gutter: $space-md;
+
+// Vertical indices
+$header-container: 100;
+$z-banner: 50;
+$z-banner-icon: 51;
+$z-nav-toggle: 101;
