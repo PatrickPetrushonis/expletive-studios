@@ -223,8 +223,14 @@ The layout component is `Layout` (`Layout.tsx`). There is no page-section compon
 | Selector | Set by | On | Styled in |
 |---|---|---|---|
 | `.is-open` | `Header.tsx` | `.nav__menu` | `_header.scss` |
+| `.tingle-enabled` | tingle package, opened from utils/modal.ts | `<body>` | `_modal.scss` |
+| `.tingle-modal` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
+| `.tingle-modal-box` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
+| `.tingle-modal__close` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
+| `.tingle-modal__closeIcon` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
+| `.tingle-modal__closeLabel` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
 
-Exempt from the `is-` prefix (4.1.2): none.
+Exempt from the `is-` prefix (4.1.2): `.tingle-enabled`, `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal__close`, `.tingle-modal__closeIcon`, `.tingle-modal__closeLabel`, whose names the tingle package sets.
 
 ## 12.3 Components and hooks
 
@@ -255,9 +261,7 @@ Markup hooks with no rule: none.
 
 Applies (React). Classes are set with `className`. A state-dependent class is a conditional between complete strings (`open ? 'nav__menu is-open' : 'nav__menu'`).
 
-The tingle package sets `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal__close`, `.tingle-modal__closeIcon` and `.tingle-modal__closeLabel` at runtime, and `.tingle-enabled` on `<body>` while a modal is open, so no markup file carries them; each is reported as unused (4.1.4) and stays.
-
-`.marg-bottom-0` is used in markup and defined in `utilities/_helpers.scss`; the checker reports it as having no rule (4.1.4) and it stays.
+The tingle package sets `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal__close`, `.tingle-modal__closeIcon`, `.tingle-modal__closeLabel` at runtime, and `.tingle-enabled` on `<body>` while a modal is open; section 12.2 lists them, so no markup names them.
 
 ## 15.9 Checker settings
 

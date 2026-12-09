@@ -1,5 +1,9 @@
 @use '../utilities' as *;
 
+// Set at runtime by the tingle package, which utils/modal.ts opens: .tingle-enabled on <body>,
+// .tingle-modal, .tingle-modal-box, .tingle-modal__close, .tingle-modal__closeIcon and
+// .tingle-modal__closeLabel.
+
 // Overrides for the tingle modal. The tingle package builds its elements at runtime
 // (utils/modal.ts opens it) and sets .tingle-enabled on <body> while a modal is open. The box
 // is a dark fill. The rules below have the tingle package's own specificity and win by load
