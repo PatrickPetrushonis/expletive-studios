@@ -94,7 +94,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Palette | `$color-map`: `primary` (`light`, `mild`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`), `brand` (`light-hover`, `light-darker`), `neutral` (`pale`, `light`, `dark`, `straight`, `jet`, `jet-lighter`, `jet-darker`, `night`, `night-darker`), `mono` (`ink`, `paper`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Translucent tones | `$shadow`, `$overlay`, `$nav-hover`, `$page-edge`, `$page-center` |
-| Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
+| Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` (equal to `$small-screen`) |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
 | Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
