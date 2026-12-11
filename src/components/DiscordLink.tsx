@@ -4,6 +4,6 @@ const DiscordLink = () => (
       <img className="discord__logo" src="/img/logo_discord.png" alt="Discord" />
     </a>
   </div>
-)
+);
 
-export default DiscordLink
+export default DiscordLink;

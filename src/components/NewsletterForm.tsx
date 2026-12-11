@@ -11,14 +11,26 @@ const NewsletterForm = () => (
       target="_blank"
       noValidate
     >
-      <input type="email" defaultValue="" name="EMAIL" placeholder="email address" required size={35} />
+      <input
+        type="email"
+        defaultValue=""
+        name="EMAIL"
+        placeholder="email address"
+        required
+        size={35}
+      />
       <div className="newsletter__honeypot" aria-hidden="true">
-        <input type="text" name="b_2e07229fedd317f43de1a7336_9132aaa9b3" tabIndex={-1} defaultValue="" />
+        <input
+          type="text"
+          name="b_2e07229fedd317f43de1a7336_9132aaa9b3"
+          tabIndex={-1}
+          defaultValue=""
+        />
       </div>
       {'   '}
       <input type="submit" value="Sign-up" name="subscribe" className="button button--full-width" />
     </form>
   </div>
-)
+);
 
-export default NewsletterForm
+export default NewsletterForm;

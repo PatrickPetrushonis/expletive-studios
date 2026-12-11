@@ -1,10 +1,22 @@
-import { Fragment } from 'react'
+import { Fragment } from 'react';
 
 const LINKS = [
-  { href: 'http://www.facebook.com/expletivestudios', icon: '/img/icon-social-facebook.png', label: 'Facebook' },
-  { href: 'http://www.instagram.com/expletivestudios', icon: '/img/icon-social-instagram.png', label: 'Instagram' },
-  { href: 'http://www.twitter.com/ExpletiveStudio', icon: '/img/icon-social-twitter.png', label: 'Twitter' },
-]
+  {
+    href: 'http://www.facebook.com/expletivestudios',
+    icon: '/img/icon-social-facebook.png',
+    label: 'Facebook',
+  },
+  {
+    href: 'http://www.instagram.com/expletivestudios',
+    icon: '/img/icon-social-instagram.png',
+    label: 'Instagram',
+  },
+  {
+    href: 'http://www.twitter.com/ExpletiveStudio',
+    icon: '/img/icon-social-twitter.png',
+    label: 'Twitter',
+  },
+];
 
 // The icons are separated by a space, as the original's markup separated them: inline-block
 // items render it as a gap.
@@ -23,6 +35,6 @@ const SocialLinks = () => (
       ))}
     </ul>
   </div>
-)
+);
 
-export default SocialLinks
+export default SocialLinks;

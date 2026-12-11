@@ -5,10 +5,12 @@ const Contact = () => (
         <div className="col-xs-12 col-sm-6">
           <h3>Frequently Asked Questions</h3>
 
-          <p className="color__primary-light--text marg-bottom-0">Q: When will Eidetus be released?</p>
+          <p className="color__primary-light--text marg-bottom-0">
+            Q: When will Eidetus be released?
+          </p>
           <p>
-            A: There is no official release date for Eidetus yet, but we can assure you that we will release it as
-            soon as it&apos;s ready.
+            A: There is no official release date for Eidetus yet, but we can assure you that we will
+            release it as soon as it&apos;s ready.
           </p>
 
           <br />
@@ -28,8 +30,9 @@ const Contact = () => (
             Q: Are there any job opportunities at Expletive Studios?
           </p>
           <p>
-            A: While we&apos;re always on the lookout for new talent, we are currently not offering employment or
-            internships at Expletive Studios. Check back for job and internship opportunities as they open up.
+            A: While we&apos;re always on the lookout for new talent, we are currently not offering
+            employment or internships at Expletive Studios. Check back for job and internship
+            opportunities as they open up.
           </p>
 
           <br />
@@ -39,7 +42,8 @@ const Contact = () => (
           <h3>Have a question for us at Expletive Studios?</h3>
 
           <p>
-            Please fill in the following form to get in touch with us. For quick questions, try connecting with us{' '}
+            Please fill in the following form to get in touch with us. For quick questions, try
+            connecting with us{' '}
             <a target="_blank" rel="noopener" href="http://www.twitter.com/ExpletiveStudio">
               @ExpletiveStudio
             </a>{' '}
@@ -57,6 +61,6 @@ const Contact = () => (
       </div>
     </div>
   </div>
-)
+);
 
-export default Contact
+export default Contact;

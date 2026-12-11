@@ -1,9 +1,9 @@
 type TeamCardProps = {
-  name: string
-  role: string
-  image: string
-  game: string
-}
+  name: string;
+  role: string;
+  image: string;
+  game: string;
+};
 
 const TeamCard = ({ name, role, image, game }: TeamCardProps) => (
   <div className="card col-xs-12 col-sm-4 col-lg-3">
@@ -22,6 +22,6 @@ const TeamCard = ({ name, role, image, game }: TeamCardProps) => (
       </div>
     </div>
   </div>
-)
+);
 
-export default TeamCard
+export default TeamCard;

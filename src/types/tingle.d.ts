@@ -1,1 +1,1 @@
-declare module 'tingle.js'
+declare module 'tingle.js';

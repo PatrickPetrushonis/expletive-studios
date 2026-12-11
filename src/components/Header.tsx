@@ -1,13 +1,13 @@
-import { useCallback, useState } from 'react'
-import { useHeaderReveal } from '../hooks/useHeaderReveal'
+import { useCallback, useState } from 'react';
+import { useHeaderReveal } from '../hooks/useHeaderReveal';
 
 // Mirrors $small-screen in styles/utilities/_variables.scss.
-const MOBILE_MAX_WIDTH = 767
+const MOBILE_MAX_WIDTH = 767;
 
 const Header = () => {
-  const [open, setOpen] = useState(false)
-  const closeNav = useCallback(() => setOpen(false), [])
-  const [headerRef, placement] = useHeaderReveal(closeNav)
+  const [open, setOpen] = useState(false);
+  const closeNav = useCallback(() => setOpen(false), []);
+  const [headerRef, placement] = useHeaderReveal(closeNav);
 
   return (
     <div ref={headerRef} className="header">
@@ -42,23 +42,20 @@ const Header = () => {
             <a href="https://www.eidetus.com" className="button">
               Eidetus
             </a>
-          </li>
-          {' '}
+          </li>{' '}
           <li>
             <a href="/#newsletter">Newsletter</a>
-          </li>
-          {' '}
+          </li>{' '}
           <li>
             <a href="/#team">Team</a>
-          </li>
-          {' '}
+          </li>{' '}
           <li>
             <a href="/contact">Contact</a>
           </li>
         </ul>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Header
+export default Header;

@@ -1,10 +1,10 @@
-import type { Ref } from 'react'
+import type { Ref } from 'react';
 
-const YEAR = new Date().getFullYear()
+const YEAR = new Date().getFullYear();
 
 type FooterProps = {
-  ref?: Ref<HTMLDivElement>
-}
+  ref?: Ref<HTMLDivElement>;
+};
 
 const Footer = ({ ref }: FooterProps) => (
   <div className="footer" ref={ref}>
@@ -18,6 +18,6 @@ const Footer = ({ ref }: FooterProps) => (
       </small>
     </div>
   </div>
-)
+);
 
-export default Footer
+export default Footer;

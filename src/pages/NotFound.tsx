@@ -1,12 +1,16 @@
-import BreakoutGame from '../components/BreakoutGame'
+import BreakoutGame from '../components/BreakoutGame';
 
 // The game needs a mouse or keyboard: phones and tablets get the link home instead.
-const isMobile = () => /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)
+const isMobile = () =>
+  /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
 const NotFound = () => (
   <>
     <div className="content__container hide-on-mobile">
-      <h3>Oops! Looks like you are lost! Please enjoy the game below. You will be redirected when it is over.</h3>
+      <h3>
+        Oops! Looks like you are lost! Please enjoy the game below. You will be redirected when it
+        is over.
+      </h3>
       {!isMobile() && <BreakoutGame />}
     </div>
 
@@ -17,6 +21,6 @@ const NotFound = () => (
       </a>
     </div>
   </>
-)
+);
 
-export default NotFound
+export default NotFound;
