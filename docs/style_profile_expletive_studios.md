@@ -25,6 +25,25 @@ Intended, approved differences from the original build. A row ending in `@LOW-HI
 
 | Item | Reason |
 |---|---|
+| `bar a "Newsletter" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 62px to 64px tall at y 0. |
+| `bar a "Team" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 62px to 64px tall at y 0. |
+| `bar a "Contact" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 62px to 64px tall at y 0. |
+| `bar a "Eidetus" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 62px to 64px tall at y 0. |
+| `bar li "Newsletter" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 62px to 64px tall at y 0. |
+| `bar li "Team" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 62px to 64px tall at y 0. |
+| `bar li "Contact" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 62px to 64px tall at y 0. |
+| `bar li "Eidetus" { * } @768-1366` | Header converged to the pack (owner, 2026-12-10, D10): the menu is the pack `Nav`; its links take 11px padding and a 24px line height, the primary link 1.2px letter-spacing, and each `li` is 62px to 64px tall at y 0. |
+| `bar a "expletive\|studios" { * } @768-1366` | The logo is a `.button` link in the pack `Header`, not an h1 (owner, 2026-12-10, D10). /contact has no h1 (owner, 2026-12-11); the home page keeps the h1 in its hero. |
+| `bar h1 "expletive\|studios" { * } @768-1366` | The logo is a `.button` link in the pack `Header`, not an h1 (owner, 2026-12-10, D10). /contact has no h1 (owner, 2026-12-11); the home page keeps the h1 in its hero. |
+| `body h1 "expletive\|studios" { * } @375-767` | The logo is a `.button` link in the pack `Header`, not an h1 (owner, 2026-12-10, D10). /contact has no h1 (owner, 2026-12-11); the home page keeps the h1 in its hero. |
+| `body a "expletive\|studios" { * } @375-767` | The logo is a `.button` link in the pack `Header`, not an h1 (owner, 2026-12-10, D10). /contact has no h1 (owner, 2026-12-11); the home page keeps the h1 in its hero. |
+| `body a "Join our newsletter" { * } @375-1366` | The owner accepted the shared `.button` look for page buttons (2026-12-11): none-case 16px, 0.4px letter-spacing, 11px padding; it was uppercase 12px, 2px letter-spacing, 0 22px. |
+| `body p "Use the below link to join our growing c" { box } @375-1366` | Shifts 11px to 14px with the newsletter button above it (2026-12-11). |
+| `#doc { scrollHeight } @375-1366` | Cause not isolated: the page is 9px to 31px shorter with the header, the footer and the newsletter button changed. |
+| `#doc { bottomSpace } @375-1366` | Cause not isolated. The footer signature is a span and the form controls are not audited elements, so the last measured text is no longer the footer link and the space below it now includes the footer and its reserved padding (reasoned, not measured). Check by eye. |
+| `#fixed-top { bottom } @375-1366` | The header is fixed at every width (owner, 2026-12-10, D10): 0 -> 63 below 768px, 54 -> 65 from 768px up. |
+| `#header { rows } @375-767` | The header is fixed at every width (owner, 2026-12-10, D10); it was absent below 768px. |
+| `body a "Expletive Studios" { * } @375-1366` | The footer link is a static config line in the pack footer (owner, 2026-12-10, D10). |
 
 ## 1.1 Layout
 
