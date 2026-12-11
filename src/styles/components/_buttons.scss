@@ -1,64 +1,62 @@
 @use '../utilities' as *;
+@use 'buttons-tokens' as tokens;
 
-// Filled brand buttons. The submit and reset inputs share the rule.
-input[type='button'],
-input[type='submit'],
-input[type='reset'],
 .button {
-  background: color(primary, light);
-  border: 1px solid color(primary, light);
-  box-shadow: 1px 2px 4px 1px $shadow;
-  color: color(mono, paper);
-  cursor: pointer;
+  background-color: tokens.$background-color;
+  border: tokens.$border;
+  border-radius: tokens.$border-radius;
+  box-shadow: tokens.$box-shadow;
+  color: color(gray, light);
   display: inline-block;
-  font-size: 0.8em;
-  font-weight: 700;
-  height: $button-height;
-  letter-spacing: 2px;
-  line-height: $button-height;
-  margin: 0 0 $space-md;
-  overflow: hidden;
-  padding: 0 $space-md;
+  font-size: 16px;
+  line-height: 16px;
+  margin: $space-md 0;
+  min-width: 80px;
+  padding: $space-sm;
   text-align: center;
   text-decoration: none;
-  text-overflow: ellipsis;
-  text-transform: uppercase;
+  text-shadow: tokens.$text-shadow;
   transition: $transition;
 
   &:hover {
-    background: color(brand, light-hover);
-    border-color: color(brand, light-hover);
-    box-shadow: none;
-    color: color(mono, paper);
-  }
-
-  &.button--image {
-    background: transparent;
-    border: 0;
-    height: auto;
-    margin: 0;
-    max-height: 85px;
-    max-width: 200px;
-    overflow: hidden;
-    padding: 0;
-
-    img {
-      height: auto;
-      margin: 0;
-      padding: 0;
-      width: 100%;
-    }
-  }
-
-  &.button--full-width {
-    width: 100%;
+    background-color: tokens.$hover-background-color;
+    border: tokens.$hover-border;
+    box-shadow: tokens.$hover-box-shadow;
+    text-decoration: none;
+    text-shadow: tokens.$hover-text-shadow;
   }
 }
 
-.link__brand {
-  box-shadow: 1px 2px 4px 1px $shadow;
+// Fixed circle shown once the page is scrolled past the threshold that
+// ScrollToTop.tsx sets (.is-visible). The arrow is an <img>
+// whose color comes from the SVG file; `color` below applies only to the
+// alt text if the image fails to load.
+.button__return-top {
+  position: fixed;
+  right: $space-sm;
+  bottom: $return-top-offset;
+  background-color: tokens.$return-top-background-color;
+  border-radius: 50%;
+  color: tokens.$return-top-color;
+  height: 44px;
+  line-height: 44px;
+  opacity: 0;
+  text-align: center;
+  text-decoration: none;
+  visibility: hidden;
+  width: 44px;
 
-  &:hover {
-    box-shadow: none;
+  @include lift-on-hover;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  img {
+    height: auto;
+    padding: 0 0 $space-xs;
+    vertical-align: middle;
+    width: calc(100% - #{$space-md});
   }
 }

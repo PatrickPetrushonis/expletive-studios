@@ -39,7 +39,7 @@ const TEAM = [
 ];
 
 const Home = () => (
-  <>
+  <div className="content">
     <div className="banner">
       <div className="banner__hero--image" />
 
@@ -125,7 +125,7 @@ const Home = () => (
       </div>
     </div>
 
-    <div id="newsletter" className="content">
+    <div id="newsletter" className="content__anchor">
       <div className="content__container">
         <h2 className="text-upper text-center">
           <strong>Get Connected</strong>
@@ -133,7 +133,7 @@ const Home = () => (
 
         <div className="text-center">
           <a
-            className="button"
+            className="button button--control"
             role="button"
             tabIndex={0}
             onClick={() => openModal('newsletter-modal')}
@@ -160,7 +160,7 @@ const Home = () => (
         <SocialLinks />
       </div>
     </div>
-  </>
+  </div>
 );
 
 export default Home;

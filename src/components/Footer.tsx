@@ -1,23 +1,22 @@
 import type { Ref } from 'react';
 
-const YEAR = new Date().getFullYear();
+import { FOOTER_LINE_ONE, FOOTER_LINE_TWO } from '../utils/footer.config';
 
-type FooterProps = {
-  ref?: Ref<HTMLDivElement>;
-};
+interface FooterProps {
+  ref: Ref<HTMLDivElement>;
+}
 
-const Footer = ({ ref }: FooterProps) => (
-  <div className="footer" ref={ref}>
-    <div>
-      <small className="text-upper">
-        © <span>{YEAR}</span>{' '}
-        <a href="/" target="_blank" rel="noopener noreferrer">
-          Expletive Studios
-        </a>
-        . All rights reserved.
-      </small>
+export function Footer({ ref }: FooterProps) {
+  return (
+    <div className="footer-container" ref={ref}>
+      <div className="footer-controls">
+        <span className="footer-signature">
+          {FOOTER_LINE_ONE}
+          <br className="mobile-only" />
+          <span className="hide-on-mobile__inline">&nbsp;</span>
+          {FOOTER_LINE_TWO}
+        </span>
+      </div>
     </div>
-  </div>
-);
-
-export default Footer;
+  );
+}

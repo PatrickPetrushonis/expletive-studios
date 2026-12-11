@@ -5,7 +5,7 @@ const isMobile = () =>
   /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
 
 const NotFound = () => (
-  <>
+  <div className="content">
     <div className="content__container hide-on-mobile">
       <h3>
         Oops! Looks like you are lost! Please enjoy the game below. You will be redirected when it
@@ -20,7 +20,7 @@ const NotFound = () => (
         Take me home
       </a>
     </div>
-  </>
+  </div>
 );
 
 export default NotFound;

@@ -7,10 +7,13 @@
 @use 'components/reset';
 @use 'components/typography';
 @use 'components/header';
+@use 'components/nav';
+@use 'components/theme-toggle';
 @use 'components/footer';
 @use 'components/hero';
 @use 'components/bands';
 @use 'components/buttons';
+@use 'components/button-variants';
 @use 'components/cards';
 @use 'components/content';
 @use 'components/forms';

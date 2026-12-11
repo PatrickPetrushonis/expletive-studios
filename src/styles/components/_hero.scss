@@ -47,7 +47,7 @@
   height: 50vh;
   min-height: 400px;
   overflow: hidden;
-  padding: 80px 0 0;
+  padding: $header-height-mobile 0 0;
   text-align: center;
   width: 100vw;
 
@@ -109,8 +109,6 @@
   }
 
   @include breakpoint($small-screen) {
-    padding: 55px 0 0;
-
     .banner__inner {
       margin-top: 15vh;
     }

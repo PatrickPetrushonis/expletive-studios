@@ -55,7 +55,7 @@ const Contact = () => (
             <input type="hidden" name="_subject" value="Website contact" />
             <textarea name="message" placeholder="message" />
             <input type="text" name="_gotcha" className="hide" />
-            <input type="submit" value="Send" />
+            <input type="submit" value="Send" className="button button--control" />
           </form>
         </div>
       </div>

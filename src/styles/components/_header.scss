@@ -1,160 +1,56 @@
 @use '../utilities' as *;
+@use 'header-tokens' as tokens;
 
-// Header bar: absolute below $small-screen and fixed from it up. The site presents in its
-// dark theme only (index.html), so every band reads the dark roles. Script-toggled: .is-open
-// on .nav__menu
-// (Header.tsx, from the menu checkbox). Below $small-screen Header.tsx also generates a
-// placement rule for .header (hooks/useHeaderReveal.ts): the bar scrolls away with the page
-// and returns as the page scrolls up.
-.header {
-  position: absolute;
-  top: 0;
-  right: 0;
-  background: linear-gradient(color(neutral, jet-darker), color(neutral, jet-lighter));
-  border-bottom: 1px solid color(neutral, pale);
-  color: color(mono, paper);
-  font-size: 16px;
+// Header bar: a fixed brand bar, identical in both themes.
+// Script-toggled: .header-container--slim on .header-container (set by
+// Header.tsx). .fixed is written into the markup by Header.tsx.
+.header-container {
+  position: fixed;
+  top: -$header-height-mobile;
+  background-color: tokens.$background-color;
+  background-image: tokens.$background-image;
+  border-bottom: tokens.$border-bottom;
+  opacity: 0;
   overflow: hidden;
-  padding: $space-md;
+  transition: $transition;
+  visibility: hidden;
   width: 100%;
   z-index: $header-container;
 
-  .header__logo {
-    display: inline-block;
-    font-size: 16px;
-    font-weight: 300;
-    line-height: 29px;
-    margin: 0;
-
-    a:not(span) {
-      color: color(mono, paper);
-    }
+  &.fixed {
+    top: 0;
+    opacity: 1;
+    visibility: visible;
   }
 
-  .nav__container {
-    display: inline-block;
-    float: right;
-    vertical-align: top;
+  .button {
+    background-color: tokens.$button-background-color;
+    border: tokens.$button-border;
+    border-radius: tokens.$button-border-radius;
+    font-weight: 700;
+    margin: $space-sm 0;
   }
 
-  .nav__toggle {
-    position: absolute;
-    top: $space-md;
-    right: $space-md;
-    display: block;
-    height: $nav-toggle-size;
-    width: $nav-toggle-size;
-  }
+  :focus-visible { outline-color: tokens.$focus-outline-color; }
+}
 
-  // The checkbox is transparent and covers the icon, so its focus ring shows on the icon.
-  input.nav__toggle-switch {
-    position: absolute;
-    cursor: pointer;
-    height: 100%;
-    margin: 0;
-    opacity: 0;
-    width: 100%;
-    z-index: $z-nav-toggle;
-
-    &:focus-visible + .nav__toggle-icon {
-      outline: 2px solid theme(focus);
-      outline-offset: 2px;
-    }
-  }
-
-  .nav__toggle-icon {
-    position: absolute;
-    top: calc(50% - #{$space-xs});
-    background-color: color(mono, paper);
-    display: block;
-    height: 5px;
-    transition: $transition;
-    width: 100%;
-
-    &:before,
-    &:after {
-      position: absolute;
-      background-color: color(mono, paper);
-      content: '';
-      display: block;
-      height: 5px;
-      transition: $transition;
-      width: 100%;
-    }
-
-    &:before {
-      top: -9px;
-    }
-
-    &:after {
-      top: 9px;
-    }
-  }
-
-  .nav__toggle-switch:checked + .nav__toggle-icon {
-    background-color: transparent;
-
-    &:before {
-      transform: rotate(-45deg) translate(-4px, 12px);
-    }
-
-    &:after {
-      transform: rotate(45deg) translate(-1px, -8px);
-    }
-  }
-
-  .nav__menu {
-    display: none;
-    letter-spacing: 0.075em;
-    margin: 0;
-    text-transform: uppercase;
-
-    li {
-      display: inline-block;
-      font-weight: 600;
-      height: 30px;
-      line-height: 30px;
-      margin-left: $space-sm;
-      vertical-align: top;
-    }
-  }
-
+.header-container--slim {
   @include breakpoint($small-screen) {
-    position: fixed;
-    height: $header-bar-height;
-    padding: $space-sm $space-md;
-
-    .nav__toggle {
-      display: none;
-    }
-
-    .nav__menu {
-      display: inline-block;
+    .button {
+      margin: 0;
     }
   }
 }
 
-.header .nav__menu li a {
-  border: 1px solid transparent;
-  color: inherit;
-  font-size: 16px;
-  height: initial;
-  line-height: 16px;
-  margin: 0;
-  padding: $space-xs;
-}
+.header-controls {
+  height: auto;
+  margin: 0 auto;
+  max-width: $large-screen;
+  overflow: hidden;
 
-.header .nav__menu li a:not(.button):hover {
-  background: $nav-hover;
-  transition: $transition;
-}
-
-.header .nav__menu.is-open {
-  display: block;
-  margin: $space-lg 0 0;
-}
-
-.header .nav__menu.is-open li {
-  display: block;
-  margin: $space-md 0 0;
+  .header-logo {
+    float: left;
+    line-height: 33px;
+    margin: 0 0 0 $space-md;
+  }
 }

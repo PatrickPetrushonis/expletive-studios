@@ -1,11 +1,42 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Expletive Studios</title>
     <link href="https://fonts.googleapis.com/css?family=Lato:300,400,900" rel="stylesheet" type="text/css" />
     <link href="/favicon.ico" rel="shortcut icon" />
+
+    <!--
+      Sets data-theme on <html> before first paint. With the toggle off, the
+      theme is always DEFAULT_THEME. With it on, the saved choice if there is
+      one, otherwise the operating system preference. Running before the
+      stylesheet and the app bundle prevents a flash of the wrong theme.
+      TOGGLE and DEFAULT_THEME match THEME_TOGGLE and DEFAULT_THEME in
+      src/utils/theme.config.ts; the 'theme' storage key and its 'light' |
+      'dark' values match src/utils/theme.ts.
+    -->
+    <script>
+      (function () {
+        const TOGGLE = false;
+        const DEFAULT_THEME = 'dark';
+        let theme = DEFAULT_THEME;
+        if (TOGGLE) {
+          let saved = null;
+          try {
+            saved = localStorage.getItem('theme');
+          } catch {
+            // localStorage can throw (blocked storage); fall back to the OS preference below
+          }
+          if (saved === 'light' || saved === 'dark') {
+            theme = saved;
+          } else {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
 
     <script>
       (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
