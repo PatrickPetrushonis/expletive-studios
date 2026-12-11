@@ -30,7 +30,7 @@
   }
 }
 
-// A target of an in-page link (the menu in Nav.tsx, the hero button) stays clear of the fixed header.
+// A target of an in-page link (the menu, the hero button) stays clear of the fixed header.
 .content__anchor,
 .content__container {
   scroll-margin-top: $header-height-mobile;

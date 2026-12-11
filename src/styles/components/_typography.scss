@@ -3,6 +3,7 @@
 // Page-wide type and color defaults. The original set no color-scheme, so the canvas behind
 // the body gradient, the form fields and the scrollbars rendered light; the dark theme's
 // color-scheme would darken all three, so it is set back to light.
+// Script-toggled: [data-theme] on <html> (index.html, ThemeToggle.tsx).
 :root[data-theme='dark'] {
   color-scheme: light;
 }

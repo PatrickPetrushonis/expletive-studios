@@ -12,7 +12,7 @@ Behavior of these is Unknown until read (0.13): `utils/*`, `hooks/*`.
 
 ## 0.18 Layout audit
 
-Routes `layout_audit.py` opens, at 375px, 768px, 1024px, 1280px and at each `$…-screen` value and one pixel less. It also opens every route a link reaches. The not-found page (`404.html`) is not a route; its game, the scroll-reveal header and the newsletter modal are checked by eye (3.7.4).
+Routes `layout_audit.py` opens, at 375px, 768px, 1024px, 1280px and at each `$…-screen` value and one pixel less. It also opens every route a link reaches. The not-found page (`404.html`) is not a route; its game and the newsletter modal are checked by eye (3.7.4).
 
 | Route | Note |
 |---|---|
@@ -43,8 +43,10 @@ src/styles/
 │   ├── _base.scss            element defaults, page shell, focus, reduced motion
 │   └── _grid.scss            12-column flex grid
 └── components/
-    ├── _reset.scss  _typography.scss  _buttons.scss  _forms.scss
-    ├── _header.scss  _footer.scss  _hero.scss  _bands.scss  _content.scss
+    ├── _reset.scss  _typography.scss  _buttons.scss  _buttons-tokens.scss  _button-variants.scss
+    ├── _forms.scss  _header.scss  _header-tokens.scss  _nav.scss  _nav-tokens.scss
+    ├── _theme-toggle.scss  _footer.scss  _footer-tokens.scss
+    ├── _hero.scss  _bands.scss  _content.scss
     └── _cards.scss  _columns.scss  _social.scss  _spacing.scss  _modal.scss
 ```
 
@@ -76,7 +78,7 @@ The checker does not compare this table; 1.4.3 covers it.
 | Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 0, `$header-bar-height` 54px, `$footer-height` 87px |
+| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
 | Controls | `$nav-toggle-size` 28px, `$button-height` 44px |
 | Content | `$content-width` 1280px, `$content-width-narrow` 1000px |
 | Motion | `$transition` (`all 0.3s ease-in-out`) |
@@ -85,17 +87,17 @@ The checker does not compare this table; 1.4.3 covers it.
 
 ## 2.3 Derived values
 
-`$header-bar-height` equals the bar's content (30px logo line + 2 × `$space-sm` padding) + the 1px border = 54px, from `$small-screen` up. Below it the bar is as tall as its content: the logo line and the hamburger inside `$space-md` padding.
+`$header-height-mobile` equals the logo button (16px line + 2 × `$space-sm` padding + 2 × 2px border = 42px) + 2 × `$space-sm` margins + the 1px border = 65px, at every width; the slim state (past 100px of scroll, `Header.tsx`) drops the margins from `$small-screen` up.
 
-`$header-height` is 0 because the bar is out of flow over the page: `.banner` pads its top (80px, 55px from `$small-screen` up) and `.content--below-header` starts the contact page 100px down.
+`$header-height` is 0 because the bar is fixed over the page: `.banner` pads its top by `$header-height-mobile`, `scroll-margin-top` on `.content__container` and `.content__anchor` keeps the bar clear of an in-page link target, and `.content--below-header` starts the contact page 100px down.
 
-The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1), less the footer's 1px border as the original did; `$footer-height` is the shared shell's fallback before the first measurement: two `$space-md` paddings, the 1px border and one 20px line plus its `$space-md` margin below.
+The footer height reserved below the content is measured at runtime by `useElementHeight` in `Layout.tsx` and written as a stylesheet rule (§12.1); `$footer-height` is the shared shell's fallback before the first measurement.
 
 `$type-screen` is the original's 480px (`$screen-xs`): the heading and paragraph steps and the `col-sm-*` columns start there. The original's 1920px `xl` tier was never used by the markup and is not carried over.
 
 ## 3.1 Brand elements
 
-`color()` applies to `.header`, `.footer`, `.banner`, `.banner__full-width--alt`, `.tingle-modal-box`, anything inside them, and the brand fills `.button`, `.button__icon` and the pulse rings. The site shows only in its dark theme (3.4), so those elements read the dark roles through the page and no element uses `@include theme-dark`.
+`color()` applies to `.header-container`, `.footer-container`, `.banner`, `.banner__full-width--alt`, `.tingle-modal-box`, anything inside them, and the brand fills `.button`, `.button__icon` and the pulse rings. The site shows only in its dark theme (3.4), so those elements read the dark roles through the page and no element uses `@include theme-dark`.
 
 ## 3.2 Roles
 
@@ -113,7 +115,7 @@ The footer height reserved below the content is measured at runtime by `useEleme
 
 ## 3.4 Theme mechanics
 
-The site has no theme toggle and presents only in its original dark theme: `<html data-theme="dark">` in `index.html` is fixed, with no script and no saved choice, so `theme key files` is `none` (§15.9). The commit before the migration is `c0ac25b` (gulp, nunjucks and jQuery, with the built site committed at the root); the original rendered dark.
+The toggle is a component behind one flag: `THEME_TOGGLE` in `utils/theme.config.ts` (and `TOGGLE` in the `index.html` script) is `false`, so the site shows only in `DEFAULT_THEME` (`dark`, its original theme) and `Header.tsx` does not render `ThemeToggle.tsx`. An inline script in `index.html`'s `<head>` sets `data-theme` before first paint; with the flag `true` it follows the saved choice or the operating system. `index.html` hard-codes the flag and default that `utils/theme.config.ts` holds, and the `localStorage` key (`theme`) that `utils/theme.ts` holds. The commit before the migration is `c0ac25b` (gulp, nunjucks and jQuery, with the built site committed at the root); the original rendered dark.
 
 The original had no `color-scheme`, so its form fields, scrollbars and the canvas behind the page rendered light. `_typography.scss` sets `color-scheme: light` on `:root[data-theme='dark']` and gives `html` a transparent background so the body's gradient fills the canvas as it did; `_content.scss` makes `.main-container` transparent for the same reason.
 
@@ -192,11 +194,11 @@ The React mount point is `#root` in `index.html`; it carries the class `.app-roo
 
 ## 8.2 Hover and transitions
 
-`.header .nav__menu li a:not(.button):hover` changes `background` on hover. `.social__link` lifts 5px on hover, one more than `lift-on-hover`, as the original did. Links transition over 0.1s, the original's, shorter than `$transition`. The banner keeps its three load animations (`reveal-banner`, `lower-on-load`, `pulse-ring`); the shared base shortens them for visitors who ask for reduced motion.
+`.nav__link` changes `background-color` on hover. `.social__link` lifts 5px on hover, one more than `lift-on-hover`, as the original did. Links transition over 0.1s, the original's, shorter than `$transition`. The banner keeps its three load animations (`reveal-banner`, `lower-on-load`, `pulse-ring`); the shared base shortens them for visitors who ask for reduced motion.
 
 ## 9.1 Heading exceptions
 
-`h1`, `h2` and `h3` set their own sizes in `_typography.scss`, at `$type-screen`. `.header__logo` is an `h1` that holds only the logo text. `.banner__inner h1` sets its own weight, spacing and color.
+`h1`, `h2` and `h3` set their own sizes in `_typography.scss`, at `$type-screen`. `.banner__inner h1` sets its own weight, spacing and color.
 
 ## 9.2 Long-form content
 
@@ -204,7 +206,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-`.button`, `input` and the `.button__icon` circle are 44px (`$button-height`). The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. `.nav__menu li` is 30px tall from `$small-screen` up, the bar's content height; below it the links are stacked rows 22px apart. `.social__link` is 33px.
+`input` and the `.button__icon` circle are 44px (`$button-height`); `.button` is 40px (16px line + 2 × `$space-sm` padding + the 1px border), and an `input` that carries it is 44px; return-to-top is 44px. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. `.nav__link` is 42px tall (16px line + 2 × `$space-sm` padding + the 2px border); below `$small-screen` the open menu stacks the entries. `.social__link` is 33px.
 
 ## 11.7 Status text
 
@@ -212,17 +214,21 @@ None. No component conveys status.
 
 ## 11.8 Expanding regions and tabs
 
-The nav list expands below `$small-screen` from the hamburger checkbox (`.is-open`, set by `Header.tsx`); the checkbox sets `aria-label` and `aria-expanded` from the same state.
+The nav list expands below `$small-screen` from the hamburger checkbox (`.is-open`, set by `Nav.tsx`); the checkbox sets `aria-label` and `aria-expanded` from the same state.
 
 ## 12.1 Layout components and generated rule
 
-The layout component is `Layout` (`Layout.tsx`). There is no page-section component: the pages render bands (`.banner__full-width > .content__container`) directly. Two generated rules: the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height, and the `<style id="header-placement-style">` element in `Header.tsx`, which holds a `@media (max-width: 767px)` rule giving `.header` its `position` and `top` while the scroll-reveal runs (`hooks/useHeaderReveal.ts`). Neither is an inline style. Class names in `index.html` count as markup uses.
+The layout component is `Layout` (`Layout.tsx`). There is no page-section component: each page renders a `.content` block, and the home page renders bands (`.banner__full-width > .content__container`) in it. The one generated rule is the `<style id="footer-padding-style">` element in `Layout.tsx`, filled from the measured footer height; it is not an inline style. Class names in `index.html` count as markup uses.
 
 ## 12.2 Script-affected selectors
 
 | Selector | Set by | On | Styled in |
 |---|---|---|---|
-| `.is-open` | `Header.tsx` | `.nav__menu` | `_header.scss` |
+| `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss` |
+| `.fixed` | markup (hard-coded) | `.header-container` | `_header.scss` |
+| `.header-container--slim` | `Header.tsx` (`useScrolledPast`, 100px) | `.header-container` | `_header.scss`, `_nav.scss`, `_theme-toggle.scss` |
+| `.is-open` | `Nav.tsx` | `.nav__menu` | `_nav.scss` |
+| `.is-visible` | `ScrollToTop.tsx` (`useScrolledPast`, 100px) | `.button__return-top` | `_buttons.scss` |
 | `.tingle-enabled` | tingle package, opened from utils/modal.ts | `<body>` | `_modal.scss` |
 | `.tingle-modal` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
 | `.tingle-modal-box` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
@@ -230,7 +236,7 @@ The layout component is `Layout` (`Layout.tsx`). There is no page-section compon
 | `.tingle-modal__closeIcon` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
 | `.tingle-modal__closeLabel` | tingle package, opened from utils/modal.ts | the modal element | `_modal.scss` |
 
-Exempt from the `is-` prefix (4.1.2): `.tingle-enabled`, `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal__close`, `.tingle-modal__closeIcon`, `.tingle-modal__closeLabel`, whose names the tingle package sets.
+Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.tingle-enabled`, `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal__close`, `.tingle-modal__closeIcon`, `.tingle-modal__closeLabel`, whose names the tingle package sets.
 
 ## 12.3 Components and hooks
 
@@ -238,13 +244,16 @@ Exempt from the `is-` prefix (4.1.2): `.tingle-enabled`, `.tingle-modal`, `.ting
 |---|---|---|
 | `_reset` | element rules | None |
 | `_typography` | element rules, `.text-upper`, `.text-center`, `.bold`, `.semi-bold`, `.color__primary-light--text` | Themed |
-| `_buttons` | `.button`, `.button--image`, `.button--full-width`, `.link__brand` | Brand fills |
+| `_buttons` | `.button`, `.button__return-top` | Brand fills |
+| `_button-variants` | `.button`, `.button--control`, `.button--image`, `.button--full-width`, `.link__brand` | Brand fills |
 | `_forms` | element rules, `.newsletter__honeypot` | None |
-| `_header` | `.button`, `.header`, `.header__logo`, `.nav__container`, `.nav__toggle`, `.nav__toggle-switch`, `.nav__toggle-icon`, `.nav__menu`, `.is-open` | Brand bar |
-| `_footer` | `.footer` | Brand bar |
+| `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link` | Brand bar |
+| `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
+| `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature` | Brand bar |
 | `_hero` | `.banner`, `.banner__hero--image`, `.banner__overlay`, `.banner__inner`, `.banner__overlay--button-container`, `.button__icon--container`, `.button__icon`, `.button__icon--animation`, `.button__icon--down-caret` | Brand art |
 | `_bands` | `.banner__full-width`, `.banner__full-width--alt` | Themed; `--alt` brand |
-| `_content` | `.main-container`, `.content`, `.content__container`, `.content__container--narrow`, `.content__brand`, `.content--below-header` | Themed |
+| `_content` | `.main-container`, `.content`, `.content__container`, `.content__container--narrow`, `.content__brand`, `.content__anchor`, `.content--below-header` | Themed |
 | `_cards` | `.cards`, `.card`, `.card__inner`, `.card__inner--image`, `.card__inner--text` | Brand fills |
 | `_columns` | `.flex-row`, `.col-xs-12`, `.col-sm-4`, `.col-sm-6`, `.col-md-3`, `.col-md-9`, `.col-lg-3` | Layout only |
 | `_social` | `.social__list`, `.social__link`, `.discord__logo` | None |
@@ -255,7 +264,9 @@ Exempt from the `is-` prefix (4.1.2): `.tingle-enabled`, `.tingle-modal`, `.ting
 | `_app-root` | `.app-root` | Layout only |
 | `_helpers` | `.mobile-only`, `.hide-on-mobile`, `.hide-on-mobile__inline`, `.hide`, `.center`, `.marg-{side}-0`, `.pad-{side}-0` | None |
 
-Markup hooks with no rule: none.
+Markup hooks with no rule: `.nav__toggle-switch`.
+
+`.nav__toggle-switch` is the hamburger checkbox in `Nav.tsx`; `_nav.scss` styles it by its `input[type='checkbox']` selector.
 
 ## 12.4 Runtime class names
 
@@ -270,11 +281,11 @@ The tingle package sets `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal__cl
 | `stack` | React 19 TSX; Vite; Dart Sass |
 | `markup extensions` | `.tsx`, `.ts`, `.html` |
 | `markup roots` | `.`, `../index.html` |
-| `theme key files` | none |
+| `theme key files` | `../index.html`, `utils/theme.ts` |
 | `exempt roles` | `dark:link` |
 | `!important files` | `base/_base.scss`, `utilities/_helpers.scss`, `components/_modal.scss`, `components/_spacing.scss` |
 
-Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.
+`theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.
 
 ---
 
