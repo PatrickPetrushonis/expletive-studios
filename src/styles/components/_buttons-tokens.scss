@@ -3,12 +3,12 @@
 // Button values. A value left null leaves its declaration out of the
 // compiled CSS.
 $background-color: color(primary, light);
-$border: 1px solid color(primary, light);
-$border-radius: null;
-$box-shadow: 1px 2px 4px 1px $shadow;
+$border: 2px solid color(primary, light);
+$border-radius: 10px;
+$box-shadow: 2px 2px 4px 0 $shadow;
 $text-shadow: null;
 $hover-background-color: color(brand, light-hover);
-$hover-border: 1px solid color(brand, light-hover);
+$hover-border: 2px solid color(brand, light-hover);
 $hover-box-shadow: none;
 $hover-text-shadow: null;
 $return-top-background-color: color(primary, light);

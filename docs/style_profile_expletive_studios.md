@@ -225,7 +225,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-`input` and the `.button__icon` circle are 44px (`$button-height`); `.button` is 40px (16px line + 2 × `$space-sm` padding + the 1px border), and an `input` that carries it is 44px; return-to-top is 44px. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. `.nav__link` is 42px tall (16px line + 2 × `$space-sm` padding + the 2px border); below `$small-screen` the open menu stacks the entries. `.social__link` is 33px.
+`input` and the `.button__icon` circle are 44px (`$button-height`); `.button` is 42px (16px line + 2 × `$space-sm` padding + 2 × 2px border), and an `input` that carries it is 44px; return-to-top is 44px. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. `.nav__link` is 42px tall (16px line + 2 × `$space-sm` padding + the 2px border); below `$small-screen` the open menu stacks the entries. `.social__link` is 33px.
 
 ## 11.7 Status text
 
