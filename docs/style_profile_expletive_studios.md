@@ -263,11 +263,11 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.tin
 |---|---|---|
 | `_reset` | element rules | None |
 | `_typography` | element rules, `.text-upper`, `.text-center`, `.bold`, `.semi-bold`, `.color__primary-light--text` | Themed |
-| `_buttons` | `.button`, `.button__return-top` | Brand fills |
-| `_button-variants` | `.button`, `.button--control`, `.button--image`, `.button--full-width`, `.link__brand` | Brand fills |
+| `_buttons` | `.button`, `.button--primary`, `.button--secondary`, `.button--gray`, `.button__return-top` | Brand fills |
+| `_button-variants` | `.button--control`, `.button--image`, `.button--full-width`, `.link__brand` | Brand fills |
 | `_forms` | element rules, `.newsletter__honeypot` | None |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
-| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__primary` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_hero` | `.banner`, `.banner__hero--image`, `.banner__overlay`, `.banner__inner`, `.banner__overlay--button-container`, `.button__icon--container`, `.button__icon`, `.button__icon--animation`, `.button__icon--down-caret` | Brand art |

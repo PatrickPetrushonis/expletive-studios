@@ -28,7 +28,7 @@ const NewsletterForm = () => (
         />
       </div>
       {'   '}
-      <input type="submit" value="Sign-up" name="subscribe" className="button button--control button--full-width" />
+      <input type="submit" value="Sign-up" name="subscribe" className="button button--primary button--control button--full-width" />
     </form>
   </div>
 );

@@ -133,7 +133,7 @@ const Home = () => (
 
         <div className="text-center">
           <a
-            className="button button--control"
+            className="button button--primary button--control"
             role="button"
             tabIndex={0}
             onClick={() => openModal('newsletter-modal')}

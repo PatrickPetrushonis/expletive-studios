@@ -16,7 +16,7 @@ const NotFound = () => (
 
     <div className="mobile-only">
       <h1>Oops! Looks like you are lost! Please head back with the back button or click below.</h1>
-      <a href="/" className="button">
+      <a href="/" className="button button--primary">
         Take me home
       </a>
     </div>
