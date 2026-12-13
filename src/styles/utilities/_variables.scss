@@ -85,7 +85,6 @@ $space-lg: 44px;
 $header-height: 0;
 $header-height-mobile: 65px;
 $footer-height: 55px;
-$return-top-offset: $footer-height + $space-sm;
 
 // Controls: the hamburger is $nav-toggle-size, buttons and fields are $button-height.
 $nav-toggle-size: 28px;
@@ -106,6 +105,7 @@ $grid-gutter: $space-md;
 
 // Vertical indices
 $header-container: 100;
+$button-return-top: 1011;
 $z-banner: 50;
 $z-banner-icon: 51;
 $z-nav-toggle: 101;

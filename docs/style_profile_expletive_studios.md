@@ -97,12 +97,12 @@ The checker does not compare this table; 1.4.3 covers it.
 | Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` (equal to `$small-screen`) |
 | Font | `$font-family` |
 | Spacing | `$space-xs` 5.5px, `$space-sm` 11px, `$space-md` 22px, `$space-lg` 44px |
-| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px, `$return-top-offset` |
+| Fixed-bar geometry | `$header-height` 0, `$header-height-mobile` 65px, `$footer-height` 55px |
 | Controls | `$nav-toggle-size` 28px, `$button-height` 44px |
 | Content | `$content-width` 1280px, `$content-width-narrow` 1000px |
 | Motion | `$transition` (`all 0.3s ease-in-out`) |
 | Grid | `$grid-columns` 12, `$grid-gutter` |
-| Layering | `$header-container`, `$z-banner`, `$z-banner-icon`, `$z-nav-toggle` (z-index) |
+| Layering | `$header-container`, `$button-return-top`, `$z-banner`, `$z-banner-icon`, `$z-nav-toggle` (z-index) |
 
 ## 2.3 Derived values
 
