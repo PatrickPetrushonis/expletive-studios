@@ -213,7 +213,7 @@ The React mount point is `#root` in `index.html`; it carries the class `.app-roo
 
 ## 8.2 Hover and transitions
 
-`.nav__link` changes `background-color` on hover. `.social__link` lifts 5px on hover, one more than `lift-on-hover`, as the original did. Links transition over 0.1s, the original's, shorter than `$transition`. The banner keeps its three load animations (`reveal-banner`, `lower-on-load`, `pulse-ring`); the shared base shortens them for visitors who ask for reduced motion.
+A menu entry changes `background-color` on hover. `.social__link` lifts 5px on hover, one more than `lift-on-hover`, as the original did. Links transition over 0.1s, the original's, shorter than `$transition`. The banner keeps its three load animations (`reveal-banner`, `lower-on-load`, `pulse-ring`); the shared base shortens them for visitors who ask for reduced motion.
 
 ## 9.1 Heading exceptions
 
@@ -225,7 +225,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-`input` and the `.button__icon` circle are 44px (`$button-height`); `.button` is 42px (16px line + 2 × `$space-sm` padding + 2 × 2px border), and an `input` that carries it is 44px; return-to-top is 44px. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. `.nav__link` is 42px tall (16px line + 2 × `$space-sm` padding + the 2px border); below `$small-screen` the open menu stacks the entries. `.social__link` is 33px.
+`input` and the `.button__icon` circle are 44px (`$button-height`); `.button` is 42px (16px line + 2 × `$space-sm` padding + 2 × 2px border), and an `input` that carries it is 44px; return-to-top is 44px. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. A menu entry is a `.button`, 42px tall; below `$small-screen` the open menu stacks the entries. `.social__link` is 33px.
 
 ## 11.7 Status text
 
@@ -267,7 +267,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.tin
 | `_button-variants` | `.button`, `.button--control`, `.button--image`, `.button--full-width`, `.link__brand` | Brand fills |
 | `_forms` | element rules, `.newsletter__honeypot` | None |
 | `_header` | `.header-container`, `.header-controls`, `.header-logo` | Brand bar |
-| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__link`, `.nav__primary` | Brand bar |
+| `_nav` | `.nav__container`, `.nav__toggle`, `.nav__toggle-icon`, `.nav__menu`, `.is-open`, `.nav__primary` | Brand bar |
 | `_theme-toggle` | `.theme-toggle`, `.theme-toggle__icon`, `--moon`, `--sun` | Brand bar |
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_hero` | `.banner`, `.banner__hero--image`, `.banner__overlay`, `.banner__inner`, `.banner__overlay--button-container`, `.button__icon--container`, `.button__icon`, `.button__icon--animation`, `.button__icon--down-caret` | Brand art |
