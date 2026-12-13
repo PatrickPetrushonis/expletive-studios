@@ -64,7 +64,7 @@ src/styles/
 └── components/
     ├── _reset.scss  _typography.scss  _buttons.scss  _buttons-tokens.scss  _button-variants.scss
     ├── _forms.scss  _header.scss  _header-tokens.scss  _nav.scss  _nav-tokens.scss
-    ├── _theme-toggle.scss  _footer.scss  _footer-tokens.scss
+    ├── _theme-toggle.scss  _theme-toggle-tokens.scss  _footer.scss  _footer-tokens.scss
     ├── _hero.scss  _bands.scss  _content.scss
     └── _cards.scss  _columns.scss  _social.scss  _spacing.scss  _modal.scss
 ```
