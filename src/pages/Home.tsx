@@ -83,7 +83,7 @@ const Home = () => (
       <div className="content__container content__container--narrow">
         <div className="flex-row">
           <div className="col-md-3">
-            <a className="content__brand link__brand marg-bottom-2" href="https://www.eidetus.com">
+            <a className="content__brand link__brand marg-bottom-2" href="https://playeidetus.com">
               <img src="/img/branding-eidetus.jpg" alt="Eidetus" />
             </a>
           </div>

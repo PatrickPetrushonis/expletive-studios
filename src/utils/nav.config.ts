@@ -9,7 +9,7 @@ import type { NavItem } from '../components/Nav';
 //   { kind: 'page', label: 'Contact', href: '/contact' }     a route of the site
 //   { kind: 'external', label: 'Eidetus', href: 'https://www.eidetus.com' }   another site
 export const HEADER_NAV: readonly NavItem[] = [
-  { kind: 'external', label: 'Eidetus', href: 'https://www.eidetus.com', primary: true },
+  { kind: 'external', label: 'Eidetus', href: 'https://playeidetus.com', primary: true },
   { kind: 'anchor', label: 'Newsletter', href: '#newsletter' },
   { kind: 'anchor', label: 'Team', href: '#team' },
   { kind: 'page', label: 'Contact', href: '/contact' },
