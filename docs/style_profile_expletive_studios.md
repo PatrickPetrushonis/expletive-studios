@@ -245,7 +245,7 @@ The layout component is `Layout` (`Layout.tsx`). There is no page-section compon
 |---|---|---|---|
 | `[data-theme]` on `<html>` | `index.html` inline script; `ThemeToggle.tsx` | `<html>` | `utilities/_themes.scss`, `components/_theme-toggle.scss` |
 | `.fixed` | markup (hard-coded) | `.header-container` | `_header.scss` |
-| `.header-container--slim` | `Header.tsx` (`useScrolledPast`, 100px) | `.header-container` | `_header.scss`, `_nav.scss`, `_theme-toggle.scss` |
+| `.header-container--slim` | `Header.tsx` (`useScrolledPast`, 100px) | `.header-container` | `_header.scss`, `_theme-toggle.scss` |
 | `.is-open` | `Nav.tsx` | `.nav__menu` | `_nav.scss` |
 | `.is-visible` | `ScrollToTop.tsx` (`useScrolledPast`, 100px) | `.button__return-top` | `_buttons.scss` |
 | `.tingle-enabled` | tingle package, opened from utils/modal.ts | `<body>` | `_modal.scss` |
