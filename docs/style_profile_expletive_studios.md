@@ -201,7 +201,7 @@ The tingle stylesheet is imported in `main.tsx` before `main.scss`. Three rules 
 
 ## 7.1 Rows outside the grid
 
-The pages use the original's `.flex-row` and `.col-*` classes (`_columns.scss`), not the shared `base/_grid.scss`. The shared grid's items grow (`flex: 1 1 …`) to fill a short last row; the original's columns keep their share (`flex: 0 1 …`) with 10px at each side, and its tiers start at `$type-screen`, `$small-screen` and `$medium-screen` rather than at 0, `$small-screen` and `$medium-screen`. `.social__list` is inline items, not a flex row.
+The pages use the original's `.flex-row` and `.col-*` classes (`_columns.scss`), not the shared `base/_grid.scss`. The shared grid's items grow (`flex: 1 1 …`) to fill a short last row; the original's columns keep their share (`flex: 0 1 …`) with 10px at each side, and its tiers start at `$type-screen`, `$small-screen` and `$medium-screen` rather than at 0, `$small-screen` and `$medium-screen`.
 
 ## 7.2 Mount point
 
@@ -225,7 +225,7 @@ None. A scoped long-form block, with its tokens, is added under §1.1, §2.2 and
 
 ## 11.5 Control sizes
 
-`input` and the `.button__icon` circle are 44px (`$button-height`); `.button` is 42px (16px line + 2 × `$space-sm` padding + 2 × 2px border), and an `input` that carries it is 44px; return-to-top is 44px. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. A menu entry is a `.button`, 42px tall; below `$small-screen` the open menu stacks the entries. `.social__link` is 33px.
+`input` and the `.button__icon` circle are 44px (`$button-height`); `.button` is 42px (16px line + 2 × `$space-sm` padding + 2 × 2px border), and an `input` that carries it is 44px; return-to-top is 44px. The hamburger checkbox is 28px (`$nav-toggle-size`), the size of the icon it overlays. A menu entry is a `.button`, 42px tall; below `$small-screen` the open menu stacks the entries.
 
 ## 11.7 Status text
 
