@@ -1,6 +1,5 @@
 import DiscordLink from '../components/DiscordLink';
 import NewsletterForm from '../components/NewsletterForm';
-import SocialLinks from '../components/SocialLinks';
 import TeamCard from '../components/TeamCard';
 import { openModal } from '../utils/modal';
 import { scrollToAnchor } from '../utils/scroll';
@@ -156,8 +155,6 @@ const Home = () => (
           Don&apos;t forget to follow <strong>@ExpletiveStudios</strong> on all social media for the
           latest updates on our upcoming game.
         </p>
-
-        <SocialLinks />
       </div>
     </div>
   </div>

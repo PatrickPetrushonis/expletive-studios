@@ -209,11 +209,11 @@ The React mount point is `#root` in `index.html`; it carries the class `.app-roo
 
 ## 8.1 Coupled sub-blocks
 
-`_social` holds `.discord__logo` (the Discord logo link) beside the social icon row. `_typography` holds `.text-upper`, `.text-center`, `.bold`, `.semi-bold` and `.color__primary-light--text` beside the element rules. `_hero` holds the three keyframes the banner uses.
+`_social` holds `.discord__logo` (the Discord logo link). `_typography` holds `.text-upper`, `.text-center`, `.bold`, `.semi-bold` and `.color__primary-light--text` beside the element rules. `_hero` holds the three keyframes the banner uses.
 
 ## 8.2 Hover and transitions
 
-A menu entry changes `background-color` on hover. `.social__link` lifts 5px on hover, one more than `lift-on-hover`, as the original did. Links transition over 0.1s, the original's, shorter than `$transition`. The banner keeps its three load animations (`reveal-banner`, `lower-on-load`, `pulse-ring`); the shared base shortens them for visitors who ask for reduced motion.
+A menu entry changes `background-color` on hover. Links transition over 0.1s, the original's, shorter than `$transition`. The banner keeps its three load animations (`reveal-banner`, `lower-on-load`, `pulse-ring`); the shared base shortens them for visitors who ask for reduced motion.
 
 ## 9.1 Heading exceptions
 
@@ -275,7 +275,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.tin
 | `_content` | `.main-container`, `.content`, `.content__container`, `.content__container--narrow`, `.content__brand`, `.content__anchor`, `.content--below-header` | Themed |
 | `_cards` | `.cards`, `.card`, `.card__inner`, `.card__inner--image`, `.card__inner--text` | Brand fills |
 | `_columns` | `.flex-row`, `.col-xs-12`, `.col-sm-4`, `.col-sm-6`, `.col-md-3`, `.col-md-9`, `.col-lg-3` | Layout only |
-| `_social` | `.social__list`, `.social__link`, `.discord__logo` | None |
+| `_social` | `.discord__logo` | None |
 | `_spacing` | `.marg-bottom-1`, `.marg-bottom-2`, `.marg-bottom-4` | None |
 | `_modal` | `.tingle-modal`, `.tingle-enabled`, `.tingle-modal-box`, `.tingle-modal__close`, `.tingle-modal__closeIcon`, `.tingle-modal__closeLabel` | Brand box |
 | `_grid` | `.flex-content`, `.flex__small--N`, `.flex__large--N`, `.flex__wide--N` | Layout only |

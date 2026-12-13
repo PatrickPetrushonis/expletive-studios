@@ -9,9 +9,13 @@ export const FOOTER_LINE_TWO = 'All rights reserved.';
 export const FOOTER_NOTES: readonly string[] = [];
 
 // Social links shown as icons above the notes. Each has a label, an href and an icon
-// ('instagram' or 'linkedin'). An empty list shows none.
+// ('facebook', 'instagram', 'linkedin', 'reddit', 'twitter' or 'youtube'). An empty list shows none.
 //   { label: 'Instagram', href: 'https://www.instagram.com/name/', icon: 'instagram' }
-export const FOOTER_SOCIAL: readonly FooterSocial[] = [];
+export const FOOTER_SOCIAL: readonly FooterSocial[] = [
+  { label: 'Facebook', href: 'http://www.facebook.com/expletivestudios', icon: 'facebook' },
+  { label: 'Instagram', href: 'http://www.instagram.com/expletivestudios', icon: 'instagram' },
+  { label: 'Twitter', href: 'http://www.twitter.com/ExpletiveStudio', icon: 'twitter' },
+];
 
 // The box of the footer the page reserves below its content: 'border' is the footer's whole height,
 // with its padding and border; 'content' leaves them out, so the footer overlaps the end of the page
