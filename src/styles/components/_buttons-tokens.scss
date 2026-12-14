@@ -14,6 +14,10 @@ $hover-text-shadow: null;
 $return-top-background-color: color(primary, light);
 $return-top-border: 2px solid color(mono, paper);
 $return-top-color: color(mono, paper);
+$return-top-box-shadow: -2px 2px 4px 0 $shadow;
+$return-top-hover-background-color: null;
+$return-top-hover-border-color: null;
+$return-top-hover-color: null;
 
 // Color of a hovered button.
 $hover-color: color(gray, light);
