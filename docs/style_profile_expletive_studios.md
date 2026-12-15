@@ -222,6 +222,10 @@ Each row is a selector the original wrote that the new stylesheet no longer has,
 | `input[type="submit"]:hover { background }` | `.button:hover` holds `#cc4b4b` as `background-color`. |
 | `input[type="submit"]:hover { border-color }` | `.button:hover` holds `#cc4b4b` in its `border` shorthand. |
 | `input[type="submit"]:hover { color }` | As above, for the hover. |
+| `.tingle-btn { color }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
+| `.tingle-modal-box { background }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
+| `.tingle-modal-box { background-color }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
+| `.tingle-modal__close:hover { color }` | The vendored stylesheet keeps its own color; the original is read through the color remap (owner, 2026-12-15: vendored styles are removed later). |
 
 ## 3.6 Color remap
 
