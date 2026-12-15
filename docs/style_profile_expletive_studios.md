@@ -154,7 +154,7 @@ Exempt role: dark `link` (3.15:1 against `surface`), listed in §15.9.
 
 ## 3.6 Color audit exceptions
 
-Each row is a selector the original wrote that the new stylesheet no longer has, or names differently; the colors are unchanged or the rule was unused. The original stylesheet is the committed `app/css/main.css` (the audit script reads it directly, without its `.owl-*` rules and the owl carousel's `fadeOut` keyframes: the carousel is not used and its stylesheet is not carried over).
+Each row is a selector the original wrote that the new stylesheet no longer has, or names differently; the colors are unchanged or the rule was unused. A row that names an owner decision records an approved color change. The original stylesheet is the committed `app/css/main.css` (the audit script reads it directly, without its `.owl-*` rules and the owl carousel's `fadeOut` keyframes: the carousel is not used and its stylesheet is not carried over).
 
 | Selector and property | Reason |
 |---|---|
@@ -190,6 +190,39 @@ Each row is a selector the original wrote that the new stylesheet no longer has,
 | `.banner__content .banner__inner { text-shadow }` | As above. |
 | `blockquote { border-left }` | No markup renders a blockquote; removed with its rule. |
 | `.banner__full-width { border-bottom }` | The original named `color(gray, lightest)`, which is not in the palette, so the border compiled with no color and took the text color; it is `currentColor` now. |
+| `.banner .banner__overlay { background }` | The original wrote `transparent`; the build writes the same color as `#0000`. |
+| `.button { color }` | `.button` takes `color(gray, light)` (`#f3f6fa`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
+| `.button:hover { color }` | As above, for the hover. |
+| `.button.button--image { background }` | `.button--image` holds `background-color` `#0000`; the original wrote `transparent`. |
+| `.button:hover { border-color }` | `.button:hover` holds `#cc4b4b` in its `border` shorthand. |
+| `.footer { background }` | The footer is `.footer-container`; it holds the same gradient as `background-image`. |
+| `.footer { border-top }` | The footer is `.footer-container`; it holds the same border. |
+| `.header { background }` | The header is `.header-container`; it holds the same gradient as `background-image`. |
+| `.header { border-bottom }` | The header is `.header-container`; it holds the same border. |
+| `.header { color }` | The header is `.header-container`, which declares no color; its links are `.button` (`#f3f6fa`). |
+| `.header .header__logo a:not(span) { color }` | The logo is a `.button` link; its color is `.button { color }`, `#f3f6fa` where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
+| `.header .nav__menu li a { border }` | The menu entries are `.button`; a non-primary entry takes `$nav-hover` (`#c1c0c1` at 0.5) as its border color where the original was `transparent`. |
+| `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__menu .button:not(.button--primary):hover`, `$nav-hover` (`#c1c0c1` at 0.5). |
+| `.header .nav__toggle-switch:checked+.nav__toggle-icon { background-color }` | The checked hamburger is `.nav__toggle input[type=checkbox]:checked+.nav__toggle-icon`, `#0000`; the original wrote `transparent`. |
+| `.tingle-modal__close { background-color }` | The rule is unchanged; the original wrote `transparent` and the build writes `#0000`. |
+| `@media (max-width: 540px) .tingle-modal__close { background-color }` | The rule is unchanged; the build writes the query as `width<=540px`. |
+| `@media (max-width: 540px) .tingle-modal__close { color }` | As above. |
+| `input[type="button"] { background }` | The site's buttons are `.button`; it holds `#c63838` as `background-color`. |
+| `input[type="button"] { border }` | `.button` holds `#c63838` in its `border` shorthand. |
+| `input[type="button"] { box-shadow }` | `.button` holds the shadow as `#0003`, `#000000` at 0.2. |
+| `input[type="button"] { color }` | `.button` takes `color(gray, light)` (`#f3f6fa`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
+| `input[type="button"].button--image { background }` | `.button--image` holds `background-color` `#0000`; the original wrote `transparent`. |
+| `input[type="button"]:hover { background }` | `.button:hover` holds `#cc4b4b` as `background-color`. |
+| `input[type="button"]:hover { border-color }` | `.button:hover` holds `#cc4b4b` in its `border` shorthand. |
+| `input[type="button"]:hover { color }` | As above, for the hover. |
+| `input[type="submit"] { background }` | The site's buttons are `.button`; it holds `#c63838` as `background-color`. |
+| `input[type="submit"] { border }` | `.button` holds `#c63838` in its `border` shorthand. |
+| `input[type="submit"] { box-shadow }` | `.button` holds the shadow as `#0003`, `#000000` at 0.2. |
+| `input[type="submit"] { color }` | `.button` takes `color(gray, light)` (`#f3f6fa`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
+| `input[type="submit"].button--image { background }` | `.button--image` holds `background-color` `#0000`; the original wrote `transparent`. |
+| `input[type="submit"]:hover { background }` | `.button:hover` holds `#cc4b4b` as `background-color`. |
+| `input[type="submit"]:hover { border-color }` | `.button:hover` holds `#cc4b4b` in its `border` shorthand. |
+| `input[type="submit"]:hover { color }` | As above, for the hover. |
 
 ## 4.3 Image mixins
 
