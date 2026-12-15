@@ -14,8 +14,8 @@
   padding: 0 10px;
 
   .card__inner {
-    background-color: color(neutral, light);
-    border: 1px solid color(neutral, dark);
+    background-color: color(gray, light);
+    border: 1px solid color(gray, mid);
     height: 100%;
     width: 100%;
   }
@@ -26,7 +26,7 @@
   }
 
   .card__inner--text {
-    color: color(neutral, jet);
+    color: color(gray, dark);
     display: block;
     font-size: initial;
     line-height: initial;

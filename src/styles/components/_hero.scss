@@ -42,7 +42,7 @@
 
 .banner {
   position: relative;
-  color: color(neutral, jet);
+  color: color(gray, dark);
   cursor: default;
   height: 50vh;
   min-height: 400px;
@@ -68,7 +68,7 @@
     position: absolute;
     right: 0;
     bottom: 0;
-    background: linear-gradient(to bottom, color(neutral, night), transparent, transparent);
+    background: linear-gradient(to bottom, color(gray, jet), transparent, transparent);
     min-height: 100%;
     min-width: 100%;
   }
@@ -78,7 +78,7 @@
 
     h1 {
       animation: reveal-banner 1s 0.25s ease-in-out both;
-      color: color(neutral, pale);
+      color: color(gray, light);
       font-weight: 300;
       letter-spacing: 0.05em;
     }

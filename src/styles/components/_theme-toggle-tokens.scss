@@ -3,7 +3,7 @@
 // Theme toggle values. A value left null leaves its declaration out of the
 // compiled CSS.
 $color: color(gray, light);
-$hover-background-color: color(brand, light-hover);
+$hover-background-color: color(primary, light-hover);
 $margin: $space-sm $space-md $space-sm 0;
 $wide-margin-right: null;
 // The width from which the wide margin and the slim header margins apply.

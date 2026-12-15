@@ -21,7 +21,7 @@ html {
 }
 
 body {
-  background: color(neutral, night);
+  background: color(gray, jet);
   background: linear-gradient(to right, $page-edge, $page-center, $page-edge);
 }
 
@@ -57,7 +57,7 @@ a {
   transition: all 0.1s ease-in-out;
 
   &:hover {
-    color: color(brand, light-darker);
+    color: color(primary, light-darker);
     text-decoration: none;
   }
 }
@@ -134,7 +134,7 @@ h3 {
 }
 
 hr {
-  border-top: 1px solid color(neutral, dark);
+  border-top: 1px solid color(gray, mid);
   margin-bottom: $space-md;
 }
 

@@ -26,9 +26,9 @@ const WIN_SCORE = 48;
 
 // The game's own colors: the ball and paddle, the bricks and the text. They are drawn on a
 // canvas, outside the stylesheet.
-const BALL_COLOR = '#393939';
+const BALL_COLOR = '#434c56';
 const BRICK_COLOR = '#c73938';
-const TEXT_COLOR = '#ffffff';
+const TEXT_COLOR = '#f0f2f3';
 
 type Brick = { x: number; y: number; alive: boolean };
 

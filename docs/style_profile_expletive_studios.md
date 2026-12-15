@@ -91,7 +91,7 @@ The checker does not compare this table; 1.4.3 covers it.
 
 | Group | Tokens |
 |---|---|
-| Palette | `$color-map`: `primary` (`light`, `mild`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`), `brand` (`light-hover`, `light-darker`), `neutral` (`pale`, `light`, `dark`, `straight`, `jet`, `jet-lighter`, `jet-darker`, `night`, `night-darker`), `mono` (`ink`, `paper`) |
+| Palette | `$color-map`: `primary` (`light`, `mild`, `light-hover`, `light-darker`), `gray` (`light`, `mild`, `mid`, `dark`, `jet`) |
 | Site roles | `$site-roles-light`, `$site-roles-dark` (both empty) |
 | Translucent tones | `$shadow`, `$overlay`, `$nav-hover`, `$page-edge`, `$page-center` |
 | Breakpoints | `$type-screen` 480px, `$small-screen` 768px, `$medium-screen` 1024px, `$large-screen` 1366px, `$nav-screen` 900px |
@@ -122,15 +122,15 @@ The footer height reserved below the content is measured at runtime by `useEleme
 
 | Role | Purpose | Light | Dark |
 |---|---|---|---|
-| `surface` | Page background | gray-light `#f3f6fa` | gray-jet `#1c2021` |
-| `text` | Body text | gray-jet `#1c2021` | gray-light `#f3f6fa` |
-| `text-muted` | Secondary text | gray-mid `#6a7071` | gray-mild `#dad9db` |
+| `surface` | Page background | gray-light `#f0f2f3` | gray-jet `#21262b` |
+| `text` | Body text | gray-jet `#21262b` | gray-light `#f0f2f3` |
+| `text-muted` | Secondary text | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
 | `link` | Link text | primary-mild `#8a2727` | primary-light `#c63838` |
 | `focus` | Focus outline | primary-mild `#8a2727` | primary-light `#c63838` |
-| `border` | Structural lines | gray-mid `#6a7071` | gray-mid `#6a7071` |
-| `border-subtle` | Dividers, band borders | gray-mild `#dad9db` | gray-dark `#393939` |
-| `border-strong` | Borders that signal state | gray-mid `#6a7071` | gray-mild `#dad9db` |
-| `fill-strong` | Solid fills | gray-jet `#1c2021` | gray-mid `#6a7071` |
+| `border` | Structural lines | gray-mid `#5a6877` | gray-mid `#5a6877` |
+| `border-subtle` | Dividers, band borders | gray-mild `#a9b2bc` | gray-dark `#434c56` |
+| `border-strong` | Borders that signal state | gray-mid `#5a6877` | gray-mild `#a9b2bc` |
+| `fill-strong` | Solid fills | gray-jet `#21262b` | gray-mid `#5a6877` |
 
 ## 3.4 Theme mechanics
 
@@ -144,13 +144,13 @@ The original had no `color-scheme`, so its form fields, scrollbars and the canva
 
 | Role | Required | Light | Dark |
 |---|---|---|---|
-| `text`, `text-muted`, `link` | 4.5 | 15.16, 4.65, 8.07 | 15.16, 11.68, **3.15** |
-| `focus`, `border-strong`, `fill-strong` | 3 | 8.07, 4.65, 15.16 | 3.15, 11.68, 3.26 |
-| `border`, `border-subtle` | none (structural) | 4.65, 1.30 | 3.26, 1.42 |
+| `text`, `text-muted`, `link` | 4.5 | 13.58, 5.08, 7.79 | 13.58, 7.10, **2.92** |
+| `focus`, `border-strong`, `fill-strong` | 3 | 7.79, 5.08, 13.58 | **2.92**, 7.10, **2.67** |
+| `border`, `border-subtle` | none (structural) | 5.08, 1.91 | 2.67, 1.75 |
 
-The site's colors are its original colors, unchanged (3.6.1); these ratios are measured, not fitted. The original red `#c63838` is the dark `link`, so dark `link` is 3.15:1 against `surface` and is exempt (§15.9); the FAQ questions (`.color__primary-light--text`) are the same red on the same page. White (`#ffffff`) on the button red is 5.22:1 and on its hover `#cc4b4b` 4.49:1; on the header gradient 16.29:1 at `#202020` and 7.69:1 at `#535353`. Off-white (`#f3f6fa`) on the footer gradient is 15.03:1 at `#202020` and 7.10:1 at `#535353`, on the modal box `#393939` 10.65:1 and on the alt band (`#c63838`) 4.81:1. The card text `#393939` on `#e8eef4` is 9.88:1 and the form text `#393939` on the browser's white field 11.55:1. Text over the banner art is read against the art and `$page-edge`; the checker reads roles only, so that contrast is a visual review.
+The site's colors are its original colors (3.6) except the gray tones, which are the gray palette the sites share (owner, 2026-12-14); these ratios are measured, not fitted. The original red `#c63838` is the dark `link` and `focus`, so dark `link` and dark `focus` are 2.92:1 against `surface` and are exempt (§15.9); the FAQ questions (`.color__primary-light--text`) are the same red on the same page. Off-white (`#f0f2f3`) on the button red is 4.65:1 and on its hover `#cc4b4b` 4.00:1; on the header and footer gradient 13.58:1 at `#21262b` and 7.77:1 at `#434c56`, on the modal box `#434c56` 7.77:1 and on the alt band (`#c63838`) 4.65:1. The card text `#434c56` on `#f0f2f3` is 7.77:1 and the form text `#434c56` on the browser's white field 8.73:1. Text over the banner art is read against the art and `$page-edge`; the checker reads roles only, so that contrast is a visual review.
 
-Exempt role: dark `link` (3.15:1 against `surface`), listed in §15.9.
+Exempt roles: dark `link` and dark `focus` (2.92:1 against `surface`, the original red) and dark `fill-strong` (2.67:1), listed in §15.9. No rule uses `fill-strong`.
 
 ## 3.6 Color audit exceptions
 
@@ -191,7 +191,7 @@ Each row is a selector the original wrote that the new stylesheet no longer has,
 | `blockquote { border-left }` | No markup renders a blockquote; removed with its rule. |
 | `.banner__full-width { border-bottom }` | The original named `color(gray, lightest)`, which is not in the palette, so the border compiled with no color and took the text color; it is `currentColor` now. |
 | `.banner .banner__overlay { background }` | The original wrote `transparent`; the build writes the same color as `#0000`. |
-| `.button { color }` | `.button` takes `color(gray, light)` (`#f3f6fa`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
+| `.button { color }` | `.button` takes `color(gray, light)` (`#f0f2f3`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
 | `.button:hover { color }` | As above, for the hover. |
 | `.button.button--image { background }` | `.button--image` holds `background-color` `#0000`; the original wrote `transparent`. |
 | `.button:hover { border-color }` | `.button:hover` holds `#cc4b4b` in its `border` shorthand. |
@@ -199,29 +199,49 @@ Each row is a selector the original wrote that the new stylesheet no longer has,
 | `.footer { border-top }` | The footer is `.footer-container`; it holds the same border. |
 | `.header { background }` | The header is `.header-container`; it holds the same gradient as `background-image`. |
 | `.header { border-bottom }` | The header is `.header-container`; it holds the same border. |
-| `.header { color }` | The header is `.header-container`, which declares no color; its links are `.button` (`#f3f6fa`). |
-| `.header .header__logo a:not(span) { color }` | The logo is a `.button` link; its color is `.button { color }`, `#f3f6fa` where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
-| `.header .nav__menu li a { border }` | The menu entries are `.button`; a non-primary entry takes `$nav-hover` (`#c1c0c1` at 0.5) as its border color where the original was `transparent`. |
-| `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__menu .button:not(.button--primary):hover`, `$nav-hover` (`#c1c0c1` at 0.5). |
+| `.header { color }` | The header is `.header-container`, which declares no color; its links are `.button` (`#f0f2f3`). |
+| `.header .header__logo a:not(span) { color }` | The logo is a `.button` link; its color is `.button { color }`, `#f0f2f3` where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
+| `.header .nav__menu li a { border }` | The menu entries are `.button`; a non-primary entry takes `$nav-hover` (`#a9b2bc` at 0.5, the remap of `#c1c0c1`) as its border color where the original was `transparent`. |
+| `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__menu .button:not(.button--primary):hover`, `$nav-hover` (`#a9b2bc` at 0.5, the remap of `#c1c0c1`). |
 | `.header .nav__toggle-switch:checked+.nav__toggle-icon { background-color }` | The checked hamburger is `.nav__toggle input[type=checkbox]:checked+.nav__toggle-icon`, `#0000`; the original wrote `transparent`. |
 | `.tingle-modal__close { background-color }` | The rule is unchanged: the original wrote `transparent` and the build writes `#0000`; in the `max-width: 540px` rule `#2c3e50` is unchanged and the build writes the query as `width<=540px`. |
 | `.tingle-modal__close { color }` | The `max-width: 540px` rule is unchanged (`#ffffff`); the build writes the query as `width<=540px`. |
 | `input[type="button"] { background }` | The site's buttons are `.button`; it holds `#c63838` as `background-color`. |
 | `input[type="button"] { border }` | `.button` holds `#c63838` in its `border` shorthand. |
-| `input[type="button"] { box-shadow }` | `.button` holds the shadow as `#0003`, `#000000` at 0.2. |
-| `input[type="button"] { color }` | `.button` takes `color(gray, light)` (`#f3f6fa`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
+| `input[type="button"] { box-shadow }` | `.button` holds the shadow as `#21262b` at 0.2, the remap of `#000000`. |
+| `input[type="button"] { color }` | `.button` takes `color(gray, light)` (`#f0f2f3`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
 | `input[type="button"].button--image { background }` | `.button--image` holds `background-color` `#0000`; the original wrote `transparent`. |
 | `input[type="button"]:hover { background }` | `.button:hover` holds `#cc4b4b` as `background-color`. |
 | `input[type="button"]:hover { border-color }` | `.button:hover` holds `#cc4b4b` in its `border` shorthand. |
 | `input[type="button"]:hover { color }` | As above, for the hover. |
 | `input[type="submit"] { background }` | The site's buttons are `.button`; it holds `#c63838` as `background-color`. |
 | `input[type="submit"] { border }` | `.button` holds `#c63838` in its `border` shorthand. |
-| `input[type="submit"] { box-shadow }` | `.button` holds the shadow as `#0003`, `#000000` at 0.2. |
-| `input[type="submit"] { color }` | `.button` takes `color(gray, light)` (`#f3f6fa`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
+| `input[type="submit"] { box-shadow }` | `.button` holds the shadow as `#21262b` at 0.2, the remap of `#000000`. |
+| `input[type="submit"] { color }` | `.button` takes `color(gray, light)` (`#f0f2f3`) where the original had `#ffffff` (owner, 2026-12-14: off-white in place of pure white). |
 | `input[type="submit"].button--image { background }` | `.button--image` holds `background-color` `#0000`; the original wrote `transparent`. |
 | `input[type="submit"]:hover { background }` | `.button:hover` holds `#cc4b4b` as `background-color`. |
 | `input[type="submit"]:hover { border-color }` | `.button:hover` holds `#cc4b4b` in its `border` shorthand. |
 | `input[type="submit"]:hover { color }` | As above, for the hover. |
+
+## 3.6 Color remap
+
+Each row is an original color the new stylesheet holds as another value; the audit reads the original as the new value.
+
+| Original | New | Reason |
+|---|---|---|
+| `#f3f6fa` | `#f0f2f3` | `gray` `light` of the gray palette the sites share (owner, 2026-12-14). |
+| `#dad9db` | `#a9b2bc` | `gray` `mild` of the gray palette the sites share (owner, 2026-12-14). |
+| `#6a7071` | `#5a6877` | `gray` `mid` of the gray palette the sites share (owner, 2026-12-14). |
+| `#393939` | `#434c56` | `gray` `dark` of the gray palette the sites share (owner, 2026-12-14). |
+| `#1c2021` | `#21262b` | `gray` `jet` of the gray palette the sites share (owner, 2026-12-14). |
+| `#e8eef4` | `#f0f2f3` | `neutral` `light` is `gray` `light` (owner, 2026-12-14). |
+| `#7c8081` | `#5a6877` | `neutral` `dark` is `gray` `mid` (owner, 2026-12-14). |
+| `#c1c0c1` | `#a9b2bc` | `neutral` `straight` is `gray` `mild` (owner, 2026-12-14). |
+| `#535353` | `#434c56` | `neutral` `jet-lighter` is `gray` `dark` (owner, 2026-12-14). |
+| `#202020` | `#21262b` | `neutral` `jet-darker` is `gray` `jet` (owner, 2026-12-14). |
+| `#050505` | `#21262b` | `neutral` `night-darker` is `gray` `jet` (owner, 2026-12-14). |
+| `#000000` | `#21262b` | `mono` `ink` is `gray` `jet` (owner, 2026-12-14). |
+| `#ffffff` | `#f0f2f3` | `mono` `paper` is `gray` `light` (owner, 2026-12-14: off-white in place of pure white). |
 
 ## 4.3 Image mixins
 
@@ -333,7 +353,7 @@ The tingle package sets `.tingle-modal`, `.tingle-modal-box`, `.tingle-modal__cl
 | `markup extensions` | `.tsx`, `.ts`, `.html` |
 | `markup roots` | `.`, `../index.html` |
 | `theme key files` | `../index.html`, `utils/theme.ts` |
-| `exempt roles` | `dark:link` |
+| `exempt roles` | `dark:link`, `dark:focus`, `dark:fill-strong` |
 | `!important files` | `base/_base.scss`, `utilities/_helpers.scss`, `components/_modal.scss`, `components/_spacing.scss` |
 
 `theme key files`: the first file reads the key with `getItem('<key>')`; the second declares `STORAGE_KEY = '<key>'`. Paths are relative to `src/`. Markup roots are relative to `src/`; `.` is `src/` itself, `../index.html` is the file beside it.

@@ -1,42 +1,24 @@
 @use 'sass:color';
 @use 'sass:map';
 
-// Palette. The site's own colors are `neutral`, `brand` and `mono`, each value unchanged,
-// plus `primary` `light`, which equals the original link and button red. `primary` `mild`
-// and `gray` hold the tones that _themes.scss reads for the theme roles (surface, text,
-// link, ...): gray `jet` is the original page color and gray `light` its pale. The
-// `-lighter`, `-darker` and `-hover` tones are the lighten() and darken() results the
-// original site used.
+// Palette. `primary` holds the site's red (the original link and button red and its
+// `-hover` and `-darker` tones, the lighten() and darken() results the original site
+// used) and `mild`, the tone _themes.scss reads for the light theme's link; `gray` is
+// the gray palette the sites share. Each original gray reads as the nearest shared
+// gray tone (the profile's 3.6 Color remap).
 $color-map: (
   primary: (
     light: #c63838,
-    mild: #8a2727
-  ),
-  gray: (
-    light: #f3f6fa,
-    mild: #dad9db,
-    mid: #6a7071,
-    dark: #393939,
-    jet: #1c2021
-  ),
-  brand: (
+    mild: #8a2727,
     light-hover: #cc4b4b,
     light-darker: #9e2d2d
   ),
-  neutral: (
-    pale: #f3f6fa,
-    light: #e8eef4,
-    dark: #7c8081,
-    straight: #c1c0c1,
-    jet: #393939,
-    jet-lighter: #535353,
-    jet-darker: #202020,
-    night: #1c2021,
-    night-darker: #050505
-  ),
-  mono: (
-    ink: #000000,
-    paper: #ffffff
+  gray: (
+    light: #f0f2f3,
+    mild: #a9b2bc,
+    mid: #5a6877,
+    dark: #434c56,
+    jet: #21262b
   )
 );
 
@@ -47,11 +29,11 @@ $site-roles-dark: ();
 
 // Translucent tones: the shadow under buttons and brand links, the modal backdrop, the nav
 // link hover and the two ends of the page gradient.
-$shadow: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.2);
-$overlay: color.change(map.get(map.get($color-map, mono), ink), $alpha: 0.8);
-$nav-hover: color.change(map.get(map.get($color-map, neutral), straight), $alpha: 0.5);
-$page-edge: color.change(map.get(map.get($color-map, neutral), night-darker), $alpha: 0.9);
-$page-center: color.change(map.get(map.get($color-map, neutral), night), $alpha: 0.9);
+$shadow: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.2);
+$overlay: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.8);
+$nav-hover: color.change(map.get(map.get($color-map, gray), mild), $alpha: 0.5);
+$page-edge: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.9);
+$page-center: color.change(map.get(map.get($color-map, gray), jet), $alpha: 0.9);
 
 // Media query lower bounds (mobile first). $type-screen is the original's 480px: the
 // heading and paragraph steps and the first column step start there.

@@ -14,11 +14,11 @@
 
 // The page behind the modal is the solid dark page color over the body gradient.
 body.tingle-enabled {
-  background: color(neutral, night) !important;
+  background: color(gray, jet) !important;
 }
 
 .tingle-modal-box {
-  background-color: color(neutral, jet);
+  background-color: color(gray, dark);
   max-width: 800px;
 }
 
