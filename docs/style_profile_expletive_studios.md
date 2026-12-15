@@ -204,9 +204,8 @@ Each row is a selector the original wrote that the new stylesheet no longer has,
 | `.header .nav__menu li a { border }` | The menu entries are `.button`; a non-primary entry takes `$nav-hover` (`#c1c0c1` at 0.5) as its border color where the original was `transparent`. |
 | `.header .nav__menu li a:not(.button):hover { background }` | Now `.nav__menu .button:not(.button--primary):hover`, `$nav-hover` (`#c1c0c1` at 0.5). |
 | `.header .nav__toggle-switch:checked+.nav__toggle-icon { background-color }` | The checked hamburger is `.nav__toggle input[type=checkbox]:checked+.nav__toggle-icon`, `#0000`; the original wrote `transparent`. |
-| `.tingle-modal__close { background-color }` | The rule is unchanged; the original wrote `transparent` and the build writes `#0000`. |
-| `@media (max-width: 540px) .tingle-modal__close { background-color }` | The rule is unchanged; the build writes the query as `width<=540px`. |
-| `@media (max-width: 540px) .tingle-modal__close { color }` | As above. |
+| `.tingle-modal__close { background-color }` | The rule is unchanged: the original wrote `transparent` and the build writes `#0000`; in the `max-width: 540px` rule `#2c3e50` is unchanged and the build writes the query as `width<=540px`. |
+| `.tingle-modal__close { color }` | The `max-width: 540px` rule is unchanged (`#ffffff`); the build writes the query as `width<=540px`. |
 | `input[type="button"] { background }` | The site's buttons are `.button`; it holds `#c63838` as `background-color`. |
 | `input[type="button"] { border }` | `.button` holds `#c63838` in its `border` shorthand. |
 | `input[type="button"] { box-shadow }` | `.button` holds the shadow as `#0003`, `#000000` at 0.2. |
