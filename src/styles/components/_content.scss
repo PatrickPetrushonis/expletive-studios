@@ -30,6 +30,14 @@
   }
 }
 
+// The 404 page's game canvas: it shrinks to the width of its container and keeps its shape.
+.content__game {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+  max-width: 100%;
+}
+
 // A target of an in-page link (the menu, the hero button) stays clear of the fixed header.
 .content__anchor,
 .content__container {

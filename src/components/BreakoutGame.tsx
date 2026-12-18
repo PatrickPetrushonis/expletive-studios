@@ -24,6 +24,12 @@ const BRICK_OFFSET_TOP = 30;
 const BRICK_OFFSET_LEFT = 30;
 const WIN_SCORE = 48;
 
+// Speeds are distances per game step. The game runs 60 steps a second at every display rate.
+const BALL_SPEED = 2;
+const PADDLE_SPEED = 7;
+const STEP_MS = 1000 / 60;
+const MAX_LAG_MS = 100;
+
 // The game's own colors: the ball and paddle, the bricks and the text. They are drawn on a
 // canvas, outside the stylesheet.
 const BALL_COLOR = '#434c56';
@@ -48,8 +54,8 @@ const BreakoutGame = () => {
 
     let x = canvas.width / 2;
     let y = canvas.height - 30;
-    let dx = 2;
-    let dy = -2;
+    let dx = BALL_SPEED;
+    let dy = -BALL_SPEED;
     let paddleX = (canvas.width - PADDLE_WIDTH) / 2;
     let rightPressed = false;
     let leftPressed = false;
@@ -72,9 +78,13 @@ const BreakoutGame = () => {
     };
 
     const onMouseMove = (event: MouseEvent) => {
-      const relativeX = event.clientX - canvas.offsetLeft;
+      // The canvas shrinks with the window, so the pointer position is scaled to canvas pixels.
+      const rect = canvas.getBoundingClientRect();
+      const relativeX = ((event.clientX - rect.left) * canvas.width) / rect.width;
 
-      if (relativeX > 0 && relativeX < canvas.width) paddleX = relativeX - PADDLE_WIDTH / 2;
+      if (relativeX > 0 && relativeX < canvas.width) {
+        paddleX = Math.min(Math.max(relativeX - PADDLE_WIDTH / 2, 0), canvas.width - PADDLE_WIDTH);
+      }
     };
 
     document.addEventListener('keydown', onKeyDown);
@@ -140,12 +150,16 @@ const BreakoutGame = () => {
       ctx.fillText(`Lives: ${lives}`, canvas.width - 65, 20);
     };
 
-    const draw = () => {
+    const render = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       drawBricks();
       drawBall();
       drawPaddle();
       drawText();
+    };
+
+    // One step of the game.
+    const update = () => {
       collisionDetection();
 
       if (x + dx > canvas.width - BALL_RADIUS || x + dx < BALL_RADIUS) dx = -dx;
@@ -163,22 +177,37 @@ const BreakoutGame = () => {
           } else {
             x = canvas.width / 2;
             y = canvas.height - 30;
-            dx = 3;
-            dy = -3;
+            dx = BALL_SPEED;
+            dy = -BALL_SPEED;
             paddleX = (canvas.width - PADDLE_WIDTH) / 2;
           }
         }
       }
 
-      if (rightPressed && paddleX < canvas.width - PADDLE_WIDTH) paddleX += 7;
-      else if (leftPressed && paddleX > 0) paddleX -= 7;
+      if (rightPressed && paddleX < canvas.width - PADDLE_WIDTH) paddleX += PADDLE_SPEED;
+      else if (leftPressed && paddleX > 0) paddleX -= PADDLE_SPEED;
 
       x += dx;
       y += dy;
-      frame = requestAnimationFrame(draw);
     };
 
-    draw();
+    let last = 0;
+    let lag = 0;
+
+    const loop = (time: number) => {
+      if (last) lag += Math.min(time - last, MAX_LAG_MS);
+      last = time;
+      render();
+
+      while (lag >= STEP_MS) {
+        update();
+        lag -= STEP_MS;
+      }
+
+      frame = requestAnimationFrame(loop);
+    };
+
+    frame = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(frame);
@@ -188,7 +217,7 @@ const BreakoutGame = () => {
     };
   }, []);
 
-  return <canvas ref={canvasRef} width={WIDTH} height={HEIGHT} />;
+  return <canvas ref={canvasRef} className="content__game" width={WIDTH} height={HEIGHT} />;
 };
 
 export default BreakoutGame;

@@ -330,7 +330,7 @@ Exempt from the `is-` prefix (4.1.2): `.fixed`, `.header-container--slim`, `.tin
 | `_footer` | `.footer-container`, `.footer-controls`, `.footer-signature`, `.social-icon__container`, `.social-icon` | Brand bar |
 | `_hero` | `.banner`, `.banner__hero--image`, `.banner__overlay`, `.banner__inner`, `.banner__overlay--button-container`, `.button__icon--container`, `.button__icon`, `.button__icon--animation`, `.button__icon--down-caret` | Brand art |
 | `_bands` | `.banner__full-width`, `.banner__full-width--alt` | Themed; `--alt` brand |
-| `_content` | `.main-container`, `.content`, `.content__container`, `.content__container--narrow`, `.content__brand`, `.content__anchor`, `.content--below-header` | Themed |
+| `_content` | `.main-container`, `.content`, `.content__container`, `.content__container--narrow`, `.content__brand`, `.content__anchor`, `.content__game`, `.content--below-header` | Themed |
 | `_cards` | `.cards`, `.card`, `.card__inner`, `.card__inner--image`, `.card__inner--text` | Brand fills |
 | `_columns` | `.flex-row`, `.col-xs-12`, `.col-sm-4`, `.col-sm-6`, `.col-md-3`, `.col-md-9`, `.col-lg-3` | Layout only |
 | `_social` | `.discord__logo` | None |
