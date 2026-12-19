@@ -8,31 +8,31 @@ const TEAM = [
   {
     name: 'Alex Kintner',
     role: 'Art & Animation',
-    image: '/img/Portrait-Alex.jpg',
+    image: '/img/Portrait-Alex.webp',
     game: "Oddworld: Stranger's Wrath",
   },
   {
     name: 'Joe Faiella',
     role: 'Community & Design',
-    image: '/img/Portrait-Placeholder.jpg',
+    image: '/img/Portrait-Placeholder.webp',
     game: 'Dota 2',
   },
   {
     name: 'Pat Petrushonis',
     role: 'Gameplay & Systems',
-    image: '/img/Portrait-Patrick.jpg',
+    image: '/img/Portrait-Patrick.webp',
     game: 'Armored Core',
   },
   {
     name: 'Max Kintner',
     role: 'Sound & Music',
-    image: '/img/Portrait-Max.jpg',
+    image: '/img/Portrait-Max.webp',
     game: 'Deadly Premonition',
   },
   {
     name: 'Bea Schuster',
     role: 'Narration & Story',
-    image: '/img/Portrait-Placeholder.jpg',
+    image: '/img/Portrait-Placeholder.webp',
     game: 'Zelda: Breath of the Wild',
   },
 ];
@@ -83,7 +83,7 @@ const Home = () => (
         <div className="flex-row">
           <div className="col-md-3">
             <a className="content__brand link__brand marg-bottom-2" href="https://playeidetus.com">
-              <img src="/img/branding-eidetus.jpg" alt="Eidetus" />
+              <img src="/img/branding-eidetus.webp" alt="Eidetus" />
             </a>
           </div>
           <div className="col-md-9">
@@ -102,7 +102,7 @@ const Home = () => (
                 target="_blank"
                 rel="noopener"
               >
-                <img src="/img/branding-steam-light.jpg" alt="Steam" />
+                <img src="/img/branding-steam-light.webp" alt="Steam" />
               </a>
             </div>
           </div>
